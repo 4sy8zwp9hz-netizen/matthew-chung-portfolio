@@ -192,7 +192,7 @@ class SiteChecks(unittest.TestCase):
         self.assertIn("I built and operate a shared manufacturing software platform", opening)
         for metric in (
             "900M+", "Stored test measurements for yield analysis", "Dec 29, 2026",
-            "6,136", "App opens &amp; reloads across the platform",
+            "3,462", "App opens &amp; reloads across the platform", "November 2026",
             "≈250", "Cleanroom requests tracked in one queue", "In one month",
         ):
             self.assertIn(metric, opening)
@@ -226,7 +226,8 @@ class SiteChecks(unittest.TestCase):
         for phrase in (
             "900M+</strong> stored test measurements", "active and retained historical records",
             "December 29, 2026", "November 4, 2026", "of inspection history",
-            "app opens &amp; reloads", "Sept 11–Nov 6, 2026", "manual failover",
+            "3,462</strong> app opens &amp; reloads in November 2026",
+            "429 distinct client IPs", "manual failover",
             "anonymized observed data", "Independent fictional-data demo",
             "Separate browser-only demo", "No live group data",
         ):
