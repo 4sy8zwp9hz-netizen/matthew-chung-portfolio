@@ -132,7 +132,7 @@ class SiteChecks(unittest.TestCase):
         self.assertIn("quality engineering", intro)
         self.assertRegex(intro, r"qualif\w* suppliers?|supplier qualif\w*")
         self.assertRegex(intro, r"\baudit\w*")
-        self.assertIn("two chemical manufacturing plants", intro)
+        self.assertIn("10+ distinct chemical manufacturing plants", intro)
         self.assertIn("technical audits, designed experiments and production trials", intro)
 
     def test_two_named_flagship_headings(self):
@@ -198,7 +198,7 @@ class SiteChecks(unittest.TestCase):
             "seven years in supplier quality",
         ):
             self.assertIn(metric, opening)
-        self.assertRegex(opening, r"<dt>Chemical plants qualified</dt>\s*<dd>2</dd>")
+        self.assertRegex(opening, r"<dt>Chemical plants qualified</dt>\s*<dd>10\+</dd>")
         lean = HTML.split('id="lean"', 1)[1].split('id="flagships"', 1)[0]
         self.assertIn("about 250 requests in one month", lean)
         header = opening.split("</header>", 1)[0]
