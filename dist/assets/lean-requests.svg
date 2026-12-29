@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="heading note">
+  <title id="heading">Cleanroom request queue with fictional tickets</title>
+  <desc id="note">Two open gown requests are selected for a single fulfillment update with a delivery note. A completed request and one that cannot be filled remain distinguishable in the queue.</desc>
+  <style>
+    text { font: 18px Arial, sans-serif; fill: #24374b }
+    .heading { font-weight: 700; font-size: 28px; fill: #142535 }
+    .muted { fill: #4c6173 }
+    .label { font-weight: 700 }
+    .pending { fill: #8d5000; font-weight: 700 }
+    .check { fill: none; stroke: white; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round }
+    .photo { fill: #135f9d; font-weight: 700 }
+    .camera { stroke: #135f9d; stroke-width: 1.8; fill: none; stroke-linejoin: round }
+  </style>
+  <defs>
+    <g id="attachment" class="camera">
+      <path d="M0 6h5l3-4h6l3 4h5v13H0z"/>
+      <circle cx="11" cy="12" r="4"/>
+    </g>
+  </defs>
+  <rect width="800" height="450" fill="#fff"/>
+  <text x="24" y="46" class="heading">Cleanroom request queue</text>
+  <text x="776" y="42" text-anchor="end" class="muted">Fictional data</text>
+  <text x="24" y="77" class="muted">4 requests · 2 open</text>
+  <text x="776" y="77" text-anchor="end" class="photo">2 selected</text>
+
+  <rect x="23" y="95" width="754" height="94" rx="9" fill="#f2f5f9"/>
+  <g transform="translate(37 124)">
+    <text class="label">Status</text>
+    <text class="label" x="140">Fulfilled by</text>
+    <text class="label" x="313">Fulfillment comments</text>
+    <g fill="white" stroke="#c5d0df">
+      <rect y="12" width="126" height="39" rx="6"/>
+      <rect x="140" y="12" width="159" height="39" rx="6"/>
+      <rect x="313" y="12" width="412" height="39" rx="6"/>
+    </g>
+    <text x="12" y="38">All</text>
+    <text x="152" y="38">Sam</text>
+    <text x="326" y="38">Gowns delivered to the west locker.</text>
+  </g>
+
+  <g transform="translate(24 207)">
+    <rect width="752" height="219" rx="8" fill="#e7eef5"/>
+    <path d="M0 43H752V131H0Z" fill="#f4f9ff"/>
+    <path d="M0 131H752V175H0Z" fill="#eff9f3"/>
+    <path d="M0 175H752V211Q752 219 744 219H8Q0 219 0 211Z" fill="#fff1ef"/>
+    <path d="M0 43H752M0 87H752M0 131H752M0 175H752M47 0V219M134 0V219M251 0V219M470 0V219M659 0V219" stroke="#ccd8e3"/>
+    <rect width="752" height="219" rx="8" fill="none" stroke="#c6d3de"/>
+    <g transform="translate(0 29)">
+      <text x="58" class="label">Ticket</text><text x="146" class="label">Name</text>
+      <text x="265" class="label">Items requested</text><text x="483" class="label">Status</text>
+      <text x="674" class="label">Photos</text>
+    </g>
+    <g transform="translate(0 72)">
+      <rect x="13" y="-17" width="21" height="21" rx="4" fill="#1568ad"/>
+      <path class="check" d="m17-6 4 4 9-10"/>
+      <text x="58">#128</text><text x="146">Taylor</text><text x="265">Gown, M × 2</text>
+      <text x="483" class="pending">Open</text>
+      <use href="#attachment" x="680" y="-18"/><text class="photo" x="715">1</text>
+    </g>
+    <g transform="translate(0 116)">
+      <rect x="13" y="-17" width="21" height="21" rx="4" fill="#1568ad"/>
+      <path class="check" d="m17-6 4 4 9-10"/>
+      <text x="58">#127</text><text x="146">Eli</text><text x="265">Gown, L × 1</text>
+      <text x="483" class="pending">Open</text>
+      <text x="695" class="muted">—</text>
+    </g>
+    <g transform="translate(0 160)">
+      <rect x="13" y="-17" width="21" height="21" rx="4" stroke="#90a0ae" fill="white"/>
+      <text x="58">#126</text><text x="146">Jesse</text><text x="265">Gloves, S × 1 box</text>
+      <text x="483" style="fill:#11643a;font-weight:700">Completed</text>
+      <use href="#attachment" x="680" y="-18"/><text class="photo" x="715">2</text>
+    </g>
+    <g transform="translate(0 204)">
+      <rect x="13" y="-17" width="21" height="21" rx="4" stroke="#90a0ae" fill="white"/>
+      <text x="58">#125</text><text x="146">Alex</text><text x="265">Boot covers, XL × 1</text>
+      <text x="483" style="fill:#a52d22;font-weight:700">Cannot complete</text>
+      <text x="695" class="muted">—</text>
+    </g>
+  </g>
+</svg>

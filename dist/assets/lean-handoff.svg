@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="heading desc">
+  <title id="heading">Shift handoff: growing inspection queue</title>
+  <desc id="desc">Illustrative handoff with completed orders by shift. The number of wafers waiting for inspection rises from four to eighteen over seven days. The outgoing shift flags two priority lots.</desc>
+  <style>
+    text {font:18px "Segoe UI",Arial,sans-serif;fill:#243846;font-variant-numeric:tabular-nums}
+    .title {font-size:26px;font-weight:700}
+    .muted {fill:#526577}
+    .key {font-size:20px;font-weight:700}
+    .sub {font-weight:600}
+    .peak {fill:white;font-weight:700}
+  </style>
+  <rect width="800" height="450" fill="white"/>
+  <text x="24" y="41" class="title">Shift handoff</text>
+  <text x="225" y="40" class="muted">Day shift  /  Friday</text>
+  <text x="776" y="40" class="muted" text-anchor="end">Fictional data</text>
+  <path stroke="#d1dde4" d="M0 62H800"/>
+  <rect x="24" y="79" width="752" height="48" rx="4" fill="#f2f5f8"/>
+  <path fill="#dcedfa" d="M270 79H450V127H270z"/>
+  <path fill="#fff2cd" d="M450 79H610V127H450z"/>
+  <text x="40" y="110" class="sub">Completed orders</text>
+  <g text-anchor="middle">
+    <text x="360" y="110">Night: <tspan class="key">12</tspan></text>
+    <text x="530" y="110">Day: <tspan class="key">15</tspan></text>
+    <text x="693" y="110">Total: <tspan class="key">27</tspan></text>
+  </g>
+  <text x="24" y="165" class="key">Work in progress</text>
+  <text x="776" y="164" text-anchor="end" class="muted">Wafers in queue  ·  Color relative to each row</text>
+  <rect x="24" y="183" width="752" height="146" fill="#f5f8f9" stroke="#cfdce0"/>
+  <rect x="24" y="183" width="752" height="35" fill="#eaf1f3"/>
+  <path fill="#dff3ec" d="M202 218H776V329H202z"/>
+  <path fill="#b5e2d4" d="M284 218H366V255H284z M530 218H612V255H530z M366 255H448V292H366z M284 292H366V329H284z M448 292H612V329H448z"/>
+  <path fill="#7bc4ae" d="M366 218H448V255H366z M694 218H776V255H694z M448 255H612V292H448z M612 292H694V329H612z"/>
+  <path fill="#207c64" d="M448 218H530V255H448z M612 255H776V292H612z M366 292H448V329H366z"/>
+  <path stroke="#fff" stroke-width="2" d="M202 218H776M202 255H776M202 292H776M202 183V329M284 183V329M366 183V329M448 183V329M530 183V329M612 183V329M694 183V329"/>
+  <text x="38" y="207" class="sub">Stage</text>
+  <text x="38" y="243">Preparation</text>
+  <text x="38" y="280" class="sub">Inspection</text>
+  <text x="38" y="317">Packing</text>
+  <g text-anchor="middle">
+    <text y="207" class="sub"><tspan x="243">Sat</tspan><tspan x="325">Sun</tspan><tspan x="407">Mon</tspan><tspan x="489">Tue</tspan><tspan x="571">Wed</tspan><tspan x="653">Thu</tspan><tspan x="735">Fri</tspan></text>
+    <text y="243"><tspan x="243">3</tspan><tspan x="325">5</tspan><tspan x="407">6</tspan><tspan x="489" class="peak">8</tspan><tspan x="571">5</tspan><tspan x="653">4</tspan><tspan x="735">6</tspan></text>
+    <text y="280"><tspan x="243">4</tspan><tspan x="325">6</tspan><tspan x="407">9</tspan><tspan x="489">12</tspan><tspan x="571">14</tspan><tspan x="653" class="peak">16</tspan><tspan x="735" class="peak">18</tspan></text>
+    <text y="317"><tspan x="243">2</tspan><tspan x="325">4</tspan><tspan x="407" class="peak">6</tspan><tspan x="489">4</tspan><tspan x="571">4</tspan><tspan x="653">5</tspan><tspan x="735">3</tspan></text>
+  </g>
+  <rect x="24" y="350" width="752" height="79" rx="5" fill="#f5f8fa" stroke="#d2dce4"/>
+  <path stroke="#356c9f" stroke-width="5" d="M27 354V425"/>
+  <text x="42" y="380" class="key">Notes for the next shift</text>
+  <text x="42" y="411">Inspection queue is growing. Check the two priority lots before starting new work.</text>
+</svg>

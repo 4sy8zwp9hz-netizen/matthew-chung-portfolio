@@ -144,13 +144,50 @@ class SiteChecks(unittest.TestCase):
                 continue
             self.assertEqual(attrs["type"], "radio")
             groups.setdefault(attrs["name"], []).append(attrs)
-        self.assertEqual(set(groups), {"tool", "region", "limits", "chip"})
+        counts = {"workflow": 7, "tool": 4, "region": 2, "chip": 2,
+                  "target": 2, "limits": 2, "grouping": 2, "record": 2}
+        self.assertEqual(set(groups), set(counts))
+        css = (DIST / "styles.css").read_text(encoding="utf-8")
         for name, choices in groups.items():
             self.assertEqual(sum("checked" in a for a in choices), 1, name)
-            self.assertEqual(len(choices), 3 if name == "tool" else 2, name)
-        for choice in groups["tool"]:
-            self.assertIn(choice["aria-controls"], ids)
-        self.assertEqual(HTML.count(">Fictional data<"), 3)
+            self.assertEqual(len({a["value"] for a in choices}), counts[name], name)
+            self.assertEqual(len(choices), counts[name], name)
+            if name in ("workflow", "tool"):
+                for choice in choices:
+                    target = choice["aria-controls"]
+                    self.assertIn(target, ids)
+                    self.assertIn(f'[value="{choice["value"]}"]:checked) #{target}', css)
+        self.assertEqual(HTML.count(">Fictional data<"), 6)
+
+    def test_lean_previews_are_self_contained(self):
+        previews = sorted((DIST / "assets").glob("lean-*.svg"))
+        self.assertEqual(len(previews), 6)
+        for path in previews:
+            content = path.read_text(encoding="utf-8")
+            self.assertIn(f'src="assets/{path.name}"', HTML)
+            self.assertIn(f'href="assets/{path.name}"', HTML)
+            self.assertIn("Fictional data", content)
+            svg = ET.fromstring(content)
+            self.assertEqual(svg.get("viewBox"), "0 0 800 450")
+            for node in svg.iter():
+                self.assertNotIn(node.tag.split("}")[-1], {"script", "foreignObject", "image"})
+                for attr, value in node.attrib.items():
+                    self.assertFalse(attr.lower().startswith("on"))
+                    if attr.endswith("href"):
+                        self.assertTrue(value.startswith("#"))
+
+    def test_three_pillars_and_evidence(self):
+        anchors = [attrs["id"] for tag, attrs in self.elements if tag == "section"]
+        sequence = ["lean", "process", "investigations", "flagships"]
+        self.assertEqual([key for key in anchors if key in sequence], sequence)
+        bars = [attrs for tag, attrs in self.elements if tag == "meter"]
+        self.assertEqual(len(bars), 4)
+        self.assertEqual([float(b["value"]) for b in bars[:2]], [0.229, 0.040])
+        self.assertIn("Protocol 01", HTML)
+        for bar, (n, total) in zip(bars[2:], [(1041, 1117), (217, 962)]):
+            self.assertEqual((int(bar["value"]), int(bar["max"])), (n, total))
+            self.assertIn(f"{n / total:.1%}", HTML)
+            self.assertIn(f"{n:,} of {total:,}", HTML)
 
     def test_public_engineering_demos(self):
         links = {a["href"] for tag, a in self.elements if tag == "a"}

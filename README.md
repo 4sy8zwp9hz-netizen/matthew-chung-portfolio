@@ -2,7 +2,13 @@
 
 **[Visit the website](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/)**
 
-A one-page introduction to quality engineering, manufacturing investigations, and two flagship software platforms. Visitors can compare two wafer scans, switch between control and specification limits, and check a chip against a pick list. These browser-only examples use invented data and native radio controls. The linked resistance and burn-in reports use anonymized observations; the grating case study describes how an investigation became an engineering tool.
+A one-page portfolio of semiconductor quality engineering. Three areas lead into the Manufacturing Yield Platform and the Manufacturing Application Platform that support the work.
+
+- **Lean manufacturing:** six illustrated workflows and an interactive chip check cover priorities, handoffs, maintenance and fulfillment.
+- **Process control and decision-making:** compare inspections, change a process target, distinguish control limits from specification limits, regroup equipment measurements and compare test evidence with release records.
+- **Investigations:** review resistance, burn-in, equipment restarts and a conflicting limit definition. Recommendations are distinct from implemented changes.
+
+The app views are independent recreations with invented data. The [resistance study](https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/resistance/) provides the fixed 345-wafer rank correlations; it does not establish the separate queue-time finding. In the [burn-in study](https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/qualification/), select Protocol 01 across all weeks. Count wafers with a median paired threshold-current ratio above 1 within each recorded outcome: 1,041 of 1,117 across both non-pass groups and 217 of 962 qualified. These are wafer comparisons, not chip yield.
 
 - [Full engineering portfolio](https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio)
 - [Manufacturing Yield Platform](https://github.com/4sy8zwp9hz-netizen/manufacturing-analytics-platform)

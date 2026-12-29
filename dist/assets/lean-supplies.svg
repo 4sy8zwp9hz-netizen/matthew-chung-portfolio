@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="heading note">
+  <title id="heading">Chemical replenishment board with fictional requests</title>
+  <desc id="note">An urgent request for rinse at Bay A waits at the top of the to-do queue. Two other deliveries are in progress and one has been completed.</desc>
+  <style>
+    text { font: 18px "Segoe UI", Arial, sans-serif; fill: #526b69 }
+    .heading { font-size: 29px; font-weight: 700; fill: #143331 }
+    .lane { font-weight: 700; letter-spacing: 1px; fill: #244341 }
+    .name { font-size: 21px; font-weight: 700; fill: #122f2c }
+    .bay { fill: #096662; font-weight: 700 }
+    .count { font-weight: 700; text-anchor: middle }
+    .priority { fill: #af2826; font-weight: 700 }
+    .time { fill: #205f8a; font-weight: 600 }
+    .card { fill: white; stroke: #cbdcd6 }
+  </style>
+  <rect width="800" height="450" fill="#f7faf9"/>
+  <g fill="none" stroke="#086e69" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(23 23)">
+    <path d="M8 1h14M11 2v10L2 26q-2 4 3 4h20q5 0 3-4l-9-14V2"/>
+    <path d="M7 19h16" />
+    <circle cx="13" cy="25" r="1.5" stroke="none" fill="#086e69"/>
+  </g>
+  <text class="heading" x="66" y="48">Chemical fulfillment</text>
+  <text x="776" y="44" text-anchor="end">Fictional data</text>
+  <text x="24" y="81">4 open requests · 1 urgent</text>
+  <text x="776" y="81" text-anchor="end">Operator: Kai</text>
+
+  <g fill="#e8f0ed" stroke="#d1e0dc">
+    <rect x="20" y="102" width="246" height="328" rx="15"/>
+    <rect x="277" y="102" width="246" height="328" rx="15"/>
+    <rect x="534" y="102" width="246" height="328" rx="15"/>
+  </g>
+  <g transform="translate(20 102)">
+    <text class="lane" x="15" y="36">TO DO</text>
+    <circle cx="213" cy="29" r="16" fill="white"/>
+    <text class="count" x="213" y="35">2</text>
+    <g transform="translate(10 57)">
+      <rect class="card" width="226" height="123" rx="10"/>
+      <text x="14" y="31">#48</text>
+      <rect x="66" y="9" width="83" height="30" rx="15" fill="#ffebe8"/>
+      <text x="107" y="31" text-anchor="middle" class="priority">Urgent</text>
+      <text x="211" y="31" text-anchor="end">Rue</text>
+      <text x="14" y="70" class="name">Rinse <tspan class="bay">· Bay A</tspan></text>
+      <text x="14" y="105">2 bottles · Refill</text>
+    </g>
+    <g transform="translate(10 193)">
+      <rect class="card" width="226" height="123" rx="10"/>
+      <text x="14" y="31">#47</text>
+      <rect x="66" y="9" width="83" height="30" rx="15" fill="#e4f2ff"/>
+      <text x="107" y="31" text-anchor="middle" class="time">14:00</text>
+      <text x="211" y="31" text-anchor="end">Mia</text>
+      <text x="14" y="70" class="name">Buffer <tspan class="bay">· Bay C</tspan></text>
+      <text x="14" y="105">1 bottle · Restock</text>
+    </g>
+  </g>
+  <g transform="translate(277 102)">
+    <text class="lane" x="15" y="36">IN PROGRESS</text>
+    <circle cx="213" cy="29" r="16" fill="white"/>
+    <text class="count" x="213" y="35">2</text>
+    <g transform="translate(10 57)">
+      <rect class="card" width="226" height="123" rx="10"/>
+      <text x="14" y="31">#46</text>
+      <rect x="66" y="9" width="83" height="30" rx="15" fill="#e4f2ff"/>
+      <text x="107" y="31" text-anchor="middle" class="time">11:30</text>
+      <text x="211" y="31" text-anchor="end">Kai</text>
+      <text x="14" y="70" class="name">Cleaner <tspan class="bay">· Bay B</tspan></text>
+      <text x="14" y="105">3 bottles · Restock</text>
+    </g>
+    <g transform="translate(10 193)">
+      <rect class="card" width="226" height="123" rx="10"/>
+      <text x="14" y="31">#45</text>
+      <rect x="66" y="9" width="83" height="30" rx="15" fill="#e4f2ff"/>
+      <text x="107" y="31" text-anchor="middle" class="time">12:00</text>
+      <text x="211" y="31" text-anchor="end">Lee</text>
+      <text x="14" y="70" class="name">Rinse <tspan class="bay">· Bay D</tspan></text>
+      <text x="14" y="105">1 bottle · Refill</text>
+    </g>
+  </g>
+  <g transform="translate(534 102)">
+    <text class="lane" x="15" y="36">DONE</text>
+    <circle cx="213" cy="29" r="16" fill="white"/>
+    <text class="count" x="213" y="35">1</text>
+    <g transform="translate(10 57)">
+      <rect class="card" width="226" height="123" rx="10"/>
+      <text x="14" y="31">#44</text>
+      <rect x="66" y="9" width="83" height="30" rx="15" fill="#ddf6e9"/>
+      <path d="m96 24 7 6 15-14" fill="none" stroke="#14734e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="211" y="31" text-anchor="end">Lee</text>
+      <text x="14" y="70" class="name">Buffer <tspan class="bay">· Bay A</tspan></text>
+      <text x="14" y="105">2 bottles · Refill</text>
+    </g>
+  </g>
+</svg>
