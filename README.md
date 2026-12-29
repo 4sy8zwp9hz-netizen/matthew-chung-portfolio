@@ -6,11 +6,11 @@ I investigate semiconductor quality problems and build tools that help engineers
 
 ## Try a decision
 
-The [manufacturing workspace](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/) contains 13 interactive tools. Three starting points:
+The [manufacturing workspace](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/) opens on yield review. The [full directory](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/#demos) links to all 13 demos. Start with one example per area:
 
 - **[Trace a yield loss](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/#yield).** Select April 9, narrow the list to surface failures and open a wafer. Compare incoming and later inspections at the same chip position. Was the defect there before processing?
 - **[Review a setting change](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/#grating).** Check the fit, exclude a wafer with repeated visits and change the target. See when a tool has enough evidence to propose a setting and when the proposal is withheld.
-- **[Prepare a shift handoff](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/#floor).** Flag delayed work, review the shift totals, add a note and preview the report. Sending is simulated.
+- **[Follow a cleanroom request](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/#requests).** Submit a sample ticket, find it in the queue, then record fulfillment or explain why it could not be filled. Check the history for the result.
 
 All workspace records, limits and operating rules are fictional. Entries stay in memory in this tab; reload or use **Reset demo** to start over. Attachments use sample illustrations. No files are uploaded, messages delivered or production systems contacted. CSV exports are generated in the browser.
 

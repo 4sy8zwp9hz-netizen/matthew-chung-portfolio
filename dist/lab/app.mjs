@@ -4,24 +4,24 @@ import {initFloor, renderFloor} from "./floor.mjs";
 import {initFulfillment, renderFulfillment} from "./fulfillment.mjs";
 
 const groups = {
-  quality: "Quality & process",
-  operations: "Daily operations",
-  service: "Service & supply"
+  quality: "Quality investigations",
+  process: "Process control",
+  lean: "Lean manufacturing"
 };
 const routes = {
-  grating: ["quality","Grating analytics","Change the target, inspect repeated cycles and see when the data support a proposed setting.",renderAnalytics],
-  spc: ["quality","Process control","Review signals by severity. Trace a reading and compare process warnings with product requirements.",renderAnalytics],
-  stats: ["quality","Stat Tools","Compare equipment, then check whether the machines ran on the same dates.",renderAnalytics],
-  yield: ["quality","Yield review","Investigate the drop on April 9. Select the day, rank surface failures and open a wafer.",renderReview],
+  yield: ["quality","Yield review","Select April 9, choose Surface in the failure chart and open the top wafer. Were those marks there before processing?",renderReview],
   maps: ["quality","Wafer inspection","Select a chip on either scan. Compare the same position before and after processing, then check the test result.",renderReview],
   qualification: ["quality","Qualification","Find releases without a recorded test, then inspect individual device pairs.",renderReview],
-  floor: ["operations","Production floor","Look for delays and see how priorities change as the simulated line moves.",renderFloor],
-  handoff: ["operations","Shift handoff","Inspect work in progress, add your priorities and preview a shift report. Delivery is simulated.",renderFloor],
-  pick: ["operations","Chip verification","Compare the physical label with the work order, pick list and serial registration before the next test.",renderReview],
-  supplies: ["service","Chemical replenishment","Prioritize an urgent request, move it through fulfillment and inspect its history.",renderFulfillment],
-  requests: ["service","Cleanroom requests","Submit a ticket, look it up and record the fulfillment or a reason it could not be completed.",renderFulfillment],
-  maintenance: ["service","Maintenance","Check what is due by date or usage. Record a service action and review the next due point.",renderFloor],
-  patrol: ["service","Process patrol","Review assigned checks and document exceptions without marking blocked work complete.",renderFloor]
+  grating: ["process","Grating analytics","Choose “Test high target” to see why the evidence no longer supports a new setting.",renderAnalytics],
+  spc: ["process","Process monitoring (SPC)","Review signals by severity. Trace a reading and compare process warnings with product requirements.",renderAnalytics],
+  stats: ["process","Stat Tools","Compare equipment, then check whether the machines ran on the same dates.",renderAnalytics],
+  requests: ["lean","Cleanroom requests","Start with “New request” or select an open ticket to record fulfillment or explain why it couldn’t be completed.",renderFulfillment],
+  supplies: ["lean","Chemical replenishment","Prioritize an urgent request, move it through fulfillment and inspect its history.",renderFulfillment],
+  maintenance: ["lean","Maintenance","Check what is due by date or usage. Record a service action and review the next due point.",renderFloor],
+  patrol: ["lean","Process patrol","Review assigned checks and document exceptions without marking blocked work complete.",renderFloor],
+  floor: ["lean","Production floor","Look for delays and see how priorities change as the simulated line moves.",renderFloor],
+  handoff: ["lean","Shift handoff","Inspect work in progress, add your priorities and preview a shift report. Delivery is simulated.",renderFloor],
+  pick: ["lean","Chip verification","Compare the physical label with the work order, pick list and serial registration before the next test.",renderReview]
 };
 const $ = id => document.getElementById(id);
 const menu = $("routes");
@@ -82,7 +82,7 @@ function navigate() {
     history.replaceState(null,"","#"+page);
     return;
   }
-  page=Object.hasOwn(routes,id)?id:"grating";
+  page=Object.hasOwn(routes,id)?id:"yield";
   const [section,title,prompt]=routes[page];
   for (const a of menu.querySelectorAll("a")) {
     if(a.hash==="#"+page) a.setAttribute("aria-current","page");

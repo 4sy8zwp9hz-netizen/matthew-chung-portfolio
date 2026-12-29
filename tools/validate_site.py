@@ -122,7 +122,7 @@ class SiteChecks(unittest.TestCase):
     def test_quality_work_and_public_links_precede_flagships(self):
         main = next(i for i, (tag, _) in enumerate(self.elements) if tag == "main")
         flagships = next(i for i, (_, a) in enumerate(self.elements) if a.get("id") == "flagships")
-        early_links = {a["href"] for tag, a in self.elements[main:flagships] if tag == "a"}
+        early_links = {a["href"] for tag, a in self.elements[:flagships] if tag == "a"}
         self.assertIn("https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio", early_links)
         studies = "https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/"
         for study in ("resistance", "qualification"):
@@ -147,7 +147,7 @@ class SiteChecks(unittest.TestCase):
                 continue
             self.assertEqual(attrs["type"], "radio")
             groups.setdefault(attrs["name"], []).append(attrs)
-        counts = {"workflow": 7, "tool": 4, "region": 2, "chip": 2,
+        counts = {"workflow": 6, "tool": 3, "region": 2, "chip": 2,
                   "target": 2, "limits": 2, "grouping": 2, "record": 2}
         self.assertEqual(set(groups), set(counts))
         css = (DIST / "styles.css").read_text(encoding="utf-8")
@@ -179,15 +179,34 @@ class SiteChecks(unittest.TestCase):
                     if attr.endswith("href"):
                         self.assertTrue(value.startswith("#"))
 
+    def test_featured_path_and_impact(self):
+        def section_links(start, end):
+            ids = {a["id"]: i for i, (_, a) in enumerate(self.elements) if "id" in a}
+            return [a["href"] for t, a in self.elements[ids[start]:ids[end]]
+                    if t == "a" and "button" in a.get("class", "").split()]
+
+        self.assertEqual(section_links("top", "investigations"), ["lab/#yield"])
+        self.assertEqual(section_links("process", "lean"), ["lab/#grating"])
+        self.assertEqual(section_links("lean", "flagships"), ["lab/#requests"])
+        opening = HTML.split('id="investigations"', 1)[0]
+        for metric in ("600M+", "6,136", "≈250", "App opens &amp; reloads", "In one month"):
+            self.assertIn(metric, opening)
+        header = opening.split("</header>", 1)[0]
+        for anchor in ("investigations", "process", "lean", "flagships", "demos"):
+            self.assertIn(f'href="#{anchor}"', header)
+        self.assertIn("manufacturing-software-portfolio", header)
+        self.assertIn("April 9", opening)
+        self.assertLess(HTML.index('id="flagships"'), HTML.index('id="demos"'))
+
     def test_three_pillars_and_evidence(self):
         anchors = [attrs["id"] for tag, attrs in self.elements if tag == "section"]
         sequence = ["investigations", "process", "lean", "flagships"]
         self.assertEqual([key for key in anchors if key in sequence], sequence)
         bars = [attrs for tag, attrs in self.elements if tag == "meter"]
         self.assertEqual(len(bars), 4)
-        self.assertEqual([float(b["value"]) for b in bars[:2]], [0.229, 0.040])
+        self.assertEqual([float(b["value"]) for b in bars[2:]], [0.229, 0.040])
         self.assertIn("Protocol 01", HTML)
-        for bar, (n, total) in zip(bars[2:], [(1041, 1117), (217, 962)]):
+        for bar, (n, total) in zip(bars[:2], [(1041, 1117), (217, 962)]):
             self.assertEqual((int(bar["value"]), int(bar["max"])), (n, total))
             self.assertIn(f"{n / total:.1%}", HTML)
             self.assertIn(f"{n:,} of {total:,}", HTML)
@@ -236,11 +255,15 @@ class SiteChecks(unittest.TestCase):
                     self.assertTrue(asset.is_relative_to(DIST.resolve()))
                     self.assertTrue(asset.exists())
         code = (lab / "app.mjs").read_text(encoding="utf-8")
-        routes = set(re.findall(r'^  (\w+): \["(?:quality|operations|service)",', code, re.M))
+        routes = set(re.findall(r'^  (\w+): \["(?:quality|process|lean)",', code, re.M))
         self.assertEqual(len(routes), 13)
         links = {a["href"].split("#")[-1] for tag, a in self.elements
                  if tag == "a" and a["href"].startswith("lab/#")}
         self.assertEqual(links, routes)
+        directory = HTML.split('aria-label="All manufacturing demos"', 1)[1].split("</nav>", 1)[0]
+        shortcuts = [a["href"] for tag, a in Page(directory).elements if tag == "a"]
+        self.assertCountEqual(shortcuts, [f"lab/#{route}" for route in routes])
+        self.assertEqual(shortcuts[0], "lab/#yield")
         for module in lab.glob("*.mjs"):
             source = module.read_text(encoding="utf-8")
             self.assertNotRegex(source, r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|eval)\b")
