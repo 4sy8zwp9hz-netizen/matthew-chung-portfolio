@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Work through fictional semiconductor production, inspection, qualification and shift workflows.">
+  <title>Manufacturing workspace | Matthew Chung</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="fulfillment.css">
+  <link rel="stylesheet" href="floor.css">
+  <link rel="stylesheet" href="analytics.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workflow</a>
+  <header class="top">
+    <a href="../" class="brand"><img src="../assets/matthew-chung-headshot.jpg" width="34" height="34" alt="Matthew Chung"><span>Back to portfolio</span></a>
+    <strong class="word">Manufacturing workspace</strong>
+    <span class="sample">Fictional data</span>
+    <button id="reset">Reset demo</button>
+  </header>
+  <div class="layout">
+    <aside>
+      <nav id="routes" aria-label="Manufacturing tools"></nav>
+      <label class="compact">Switch tool<select id="jump"></select></label>
+      <p class="session">Practice session<br>Changes stay in this tab and clear when you reload. Use fictional entries only.</p>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <p id="group" class="kicker"></p>
+      <h1 id="title">Manufacturing workspace</h1>
+      <p id="prompt" class="prompt"></p>
+      <div id="view"></div>
+      <noscript>Enable JavaScript to use the fictional workspace. The portfolio is available without scripts.</noscript>
+      <footer>Independent simulation · Fictional records and rules · No production connection or messages sent
+        <a href="../#flagships">How the platforms work</a>
+      </footer>
+    </main>
+  </div>
+  <dialog id="confirm-reset" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Reset this practice session?</h2>
+    <p>This clears your local demo changes across all tools and restores the fictional starting data.</p>
+    <div class="row"><button id="cancel" autofocus>Keep working</button><button id="start-over" class="primary">Restore examples</button></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

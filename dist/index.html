@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Matthew Chung, semiconductor quality engineer. Explore Lean manufacturing, process control and investigations that guide engineering decisions.">
+  <meta name="description" content="Matthew Chung, semiconductor quality engineer. See what manufacturing investigations changed and try interactive quality, process and Lean workflows with fictional data.">
   <meta name="theme-color" content="#245eb5">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -22,7 +22,7 @@
   <header class="masthead">
     <nav class="wrap nav" aria-label="Main navigation">
       <a class="wordmark" href="#top" aria-label="Matthew Chung"><img src="assets/matthew-chung-headshot.jpg" width="48" height="48" alt="Matthew Chung — AI-generated headshot"><span>Matthew Chung</span></a>
-      <div class="nav-links"><a href="#lean">Lean</a><a href="#process">Process control</a><a href="#investigations">Investigations</a><a href="#flagships">Platforms</a><a href="#contact">Contact</a></div>
+      <div class="nav-links"><a href="#investigations">Investigations</a><a href="#process">Process control</a><a href="#lean">Lean</a><a href="#flagships">Platforms</a><a href="lab/#grating">Workspace</a></div>
       <a class="nav-github" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">GitHub portfolio</a>
     </nav>
   </header>
@@ -32,15 +32,15 @@
       <div class="intro" id="quality">
         <p class="kicker">Semiconductor manufacturing</p>
         <h1 id="hero-title">Quality engineering<br><span>on the factory floor.</span></h1>
-        <p class="lede">I investigate yield loss, qualify suppliers and conduct technical audits. I also build tools that help manufacturing teams prioritize work, spot process changes and decide what to check next.</p>
-        <div class="actions"><a class="button" href="#investigations">See investigation results</a><a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">View GitHub portfolio</a></div>
-        <p class="byline"><a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/ENGINEERING_LEADERSHIP.md" target="_blank" rel="noopener noreferrer">How I work with process, database, and IT teams</a></p>
+        <p class="lede">I investigate yield losses, qualify suppliers and conduct technical audits. When an investigation exposes a gap, I build tools so the next engineer can repeat the analysis.</p>
+        <div class="actions"><a class="button" href="#investigations">See the findings</a><a class="button secondary" href="lab/#grating">Try the workspace</a></div>
+        <p class="byline"><a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">View GitHub portfolio</a></p>
       </div>
 
       <div id="examples">
         <article class="scan scene" id="scan-view" aria-labelledby="scan-title">
           <div class="screen">
-            <div class="readout"><h2 id="scan-title">Wafer inspection</h2><span>Fictional data</span></div>
+            <div class="readout"><h2 id="scan-title">Did the process cause it?</h2><span>Fictional data</span></div>
             <div class="plot">
               <img src="assets/scan-pair.svg" width="540" height="242" alt="The upper-right cluster appears in both inspections. The lower-left cluster appears only in the incoming scan.">
               <span class="cursor left" aria-hidden="true"></span><span class="cursor right" aria-hidden="true"></span>
@@ -52,84 +52,56 @@
               <label><input type="radio" name="region" value="first" checked><span>Upper right</span></label>
               <label><input type="radio" name="region" value="second"><span>Lower left</span></label>
             </div></div>
-            <p class="first">In an equipment review, I found a cluster on the incoming scan too. The final count alone couldn’t establish that the tool caused it.</p>
+            <p class="first">During equipment qualification I found the same cluster before processing. The final scan alone couldn’t establish a tool defect.</p>
             <p class="second">In this example, only the incoming scan shows a cluster here. I’d check inspection coverage before concluding the marks disappeared.</p>
+            <a class="link inspect" href="lab/#maps">Inspect individual chips</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="band lean" id="lean" aria-labelledby="lean-title">
+    <section class="investigations" id="investigations" aria-labelledby="studies-title">
       <div class="wrap">
-        <p class="kicker">Lean manufacturing</p>
-        <h2 id="lean-title">Daily work on the production floor</h2>
-        <div class="gallery">
-          <div class="menu">
-            <p>Choose a workflow to preview.</p>
-            <div class="lean-picker" role="group" aria-label="Lean workflow">
-              <label><input type="radio" name="workflow" value="supplies" aria-controls="supplies-view" checked><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Chemical replenishment</span></label>
-              <label><input type="radio" name="workflow" value="requests" aria-controls="requests-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M8 5l9 4"/></svg>Cleanroom requests</span></label>
-              <label><input type="radio" name="workflow" value="maintenance" aria-controls="maintenance-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a6 6 0 0 1-7 5L6 21a2 2 0 0 1-3-3l7-7a6 6 0 0 1 7-8l-4 4 4 4 4-4z"/></svg>Maintenance</span></label>
-              <label><input type="radio" name="workflow" value="patrol" aria-controls="patrol-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-6"/></svg>Process patrol</span></label>
-              <label><input type="radio" name="workflow" value="handoff" aria-controls="handoff-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4"/></svg>Shift handoff</span></label>
-              <label><input type="radio" name="workflow" value="floor" aria-controls="floor-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M6 13l4-4 3 2 4-4"/></svg>Production floor display</span></label>
-              <label><input type="radio" name="workflow" value="pick" aria-controls="pick-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M7 12l3 3 7-7"/></svg>Chip verification</span></label>
-            </div>
-          </div>
-          <div class="slides">
-            <article class="lean-slide" id="supplies-view" aria-labelledby="supplies-title">
-              <a href="assets/lean-supplies.svg" aria-label="Enlarge chemical replenishment preview"><img src="assets/lean-supplies.svg" alt="Three-stage replenishment board with deadlines and assigned operators." width="800" height="450" loading="lazy"></a>
-              <div class="caption"><h3 id="supplies-title">Prioritize urgent deliveries</h3><p>A shared board shows which refill needs attention first, who took each request and which deliveries are complete.</p></div>
-            </article>
-            <article class="lean-slide" id="requests-view" aria-labelledby="requests-title">
-              <a href="assets/lean-requests.svg" aria-label="Enlarge cleanroom requests preview"><img src="assets/lean-requests.svg" alt="Cleanroom supply request queue showing ticket and fulfillment status." width="800" height="450" loading="lazy"></a>
-              <div class="caption"><h3 id="requests-title">Track a request through fulfillment</h3><p>Staff can find a ticket by name or number, check an attached photo and record the outcome. In actual use, the team handled about 250 requests in one month.</p></div>
-            </article>
-            <article class="lean-slide" id="maintenance-view" aria-labelledby="maintenance-title">
-              <a href="assets/lean-maintenance.svg" aria-label="Enlarge maintenance preview"><img src="assets/lean-maintenance.svg" alt="Maintenance queue for work due by date or equipment usage." width="800" height="450" loading="lazy"></a>
-              <div class="caption"><h3 id="maintenance-title">See which equipment needs service</h3><p>In this example, a filter is due today and a belt inspection is due in three runs. Technicians can plan the work and record completion in the same queue.</p></div>
-            </article>
-            <article class="lean-slide" id="patrol-view" aria-labelledby="patrol-title">
-              <a href="assets/lean-patrol.svg" aria-label="Enlarge process patrol preview"><img src="assets/lean-patrol.svg" alt="Assigned checks showing a completed task and a station that could not be checked." width="800" height="450" loading="lazy"></a>
-              <div class="caption"><h3 id="patrol-title">Keep missed checks visible</h3><p>Inspectors can document why a check could not be completed. An unavailable station stays distinct from a completed check.</p></div>
-            </article>
-            <article class="lean-slide" id="handoff-view" aria-labelledby="handoff-title">
-              <a href="assets/lean-handoff.svg" aria-label="Enlarge shift handoff preview"><img src="assets/lean-handoff.svg" alt="Shift summary with production counts, work in progress and a handoff note." width="800" height="450" loading="lazy"></a>
-              <div class="caption"><h3 id="handoff-title">Give the next shift a starting point</h3><p>In this example, the inspection queue grew from 4 to 18 wafers. The shift lead can flag the two priority lots for the incoming team.</p></div>
-            </article>
-            <article class="lean-slide" id="floor-view" aria-labelledby="floor-title">
-              <a href="assets/lean-floor.svg" aria-label="Enlarge production floor display preview"><img src="assets/lean-floor.svg" alt="Production checkpoints and projected delays for fictional production queues." width="800" height="450" loading="lazy"></a>
-              <div class="caption"><h3 id="floor-title">Spot work at risk of delay</h3><p>Two wafers are waiting for inspection. The display flags the larger projected delay so the team can prioritize that wafer.</p></div>
-            </article>
-            <article class="lean-slide scene" id="pick-view" aria-labelledby="pick-title">
-              <div class="pick-ui">
-                <div class="readout"><strong>Chip pick check</strong><span>Fictional data</span></div>
-                <div class="pick-context">Order Oak 7 &nbsp; / &nbsp; Wafer Blue 2</div>
-                <div class="choice"><strong>Scanned chip</strong><div class="switch" role="group" aria-label="Chip on scanned record">
-                  <label><input type="radio" name="chip" value="first" checked><span>C13</span></label>
-                  <label><input type="radio" name="chip" value="second"><span>C12</span></label>
-                </div></div>
-                <div class="verdict"><span class="first">Mismatch: C13 is not on this pick list</span><span class="second">Match: C12 is on this pick list</span></div>
-                <table>
-                  <thead><tr><th scope="col">Pick list</th><th scope="col">Wafer</th><th scope="col">Order</th></tr></thead>
-                  <tbody><tr><td>C11</td><td>Blue 2</td><td>Oak 7</td></tr><tr><td>C12</td><td>Blue 2</td><td>Oak 7</td></tr></tbody>
-                </table>
-              </div>
-              <div class="caption"><h3 id="pick-title">Catch a mismatch before testing</h3>
-                <p class="first">The wafer and work order agree, but the chip doesn’t. Check the label and pick list before testing the material.</p>
-                <p class="second">The chip matches the record. The operator still needs to check the marking and wafer label on the physical material.</p>
-              </div>
-            </article>
-          </div>
+        <p class="kicker">Quality investigations</p>
+        <h2 id="studies-title">Decisions behind the data</h2>
+        <div class="studies">
+          <article>
+            <h3>Was wafer geometry the right lead?</h3>
+            <p>When electrical resistance shifted, I checked whether the link with geometry variation held up for comparable wafers.</p>
+            <figure class="finding">
+              <figcaption>Rank correlation with geometry variation · 345 wafers</figcaption>
+              <div class="bar"><span>Initial correlation</span><meter aria-hidden="true" min="0" max="1" value="0.229">0.229</meter><b>0.229</b></div>
+              <div class="bar"><span>After adjustment</span><meter aria-hidden="true" min="0" max="1" value="0.04">0.040</meter><b>0.040</b></div>
+            </figure>
+            <p>After accounting for product family, timing, average geometry and shared runs, the link nearly disappeared. I deprioritized geometry variation as a standalone explanation.</p>
+            <a class="link" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/resistance/" target="_blank" rel="noopener noreferrer">Explore the geometry comparison</a>
+          </article>
+          <article>
+            <h3>Does a higher threshold current mean failure?</h3>
+            <p>I paired device readings before and after burn-in under the same test conditions. I compared each wafer’s median ratio with its qualification result.</p>
+            <figure class="finding">
+              <figcaption>Higher threshold current after stress · Protocol 01</figcaption>
+              <div class="bar"><span>Non-pass</span><meter aria-hidden="true" min="0" max="1117" value="1041">93.2%</meter><b>93.2%</b></div>
+              <div class="bar"><span>Qualified</span><meter aria-hidden="true" min="0" max="962" value="217">22.6%</meter><b>22.6%</b></div>
+            </figure>
+            <p>Current rose on 1,041 of 1,117 non-passing wafers and 217 of 962 qualified wafers. Using the direction of change alone would flag qualified material.</p>
+            <a class="link" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/qualification/" target="_blank" rel="noopener noreferrer">Explore the burn-in study</a>
+          </article>
+          <article>
+            <h3>Should we change the restart procedure?</h3>
+            <p>Most suspect equipment starts already had a conditioning run on record. A log entry couldn’t show whether it worked. I recommended checking the actual timing, equipment state and acceptance readings before changing the procedure.</p>
+          </article>
+          <article id="limit-review">
+            <h3>Was the limit a warning or a requirement?</h3>
+            <p>During a statistical process control review, I found that two sources classified the same limit differently. I recommended confirming its intended use before changing which measurements would trigger action.</p>
+          </article>
         </div>
-        <div class="below"><p>Recreated app views with fictional data. Select an image to enlarge it.</p>
-          <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/LEAN_DIGITAL_OPERATIONS.md" target="_blank" rel="noopener noreferrer">Lean case study</a>
-        </div>
+        <p class="note">The linked studies use anonymized observed data. The workspace uses fictional data, separate from these findings.</p>
       </div>
     </section>
 
     <section class="wrap engineering" id="process" aria-labelledby="process-title">
-      <p class="kicker">Engineering tools</p>
+      <p class="kicker">From investigation to standard work</p>
       <h2 id="process-title">Process control &amp; decision-making</h2>
       <div class="tool-picker" role="group" aria-label="Engineering tool">
         <label><input type="radio" name="tool" value="setting" aria-controls="setting-view" checked><span>Grating analytics</span></label>
@@ -140,8 +112,10 @@
       <article class="decision scene" id="setting-view" aria-labelledby="setting-title">
         <div class="context">
           <h3 id="setting-title">Should we change the process setting?</h3>
-          <p>An 8D investigation led me to build a tool that matches measurements to the right process cycle, even after rework. Engineers can check the evidence behind a proposed setting before approving it.</p>
-          <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/GRATING_PROCESS_ANALYTICS.md" target="_blank" rel="noopener noreferrer">Read the grating case study</a>
+          <p>During an 8D investigation, I found that matching on wafer ID alone could pair a rework result with the wrong setting.</p>
+          <p>I replaced manual matching with a cycle-by-cycle review. Engineers can now inspect the data behind a proposed setting and see when there isn’t enough evidence to recommend one.</p>
+          <div class="case-actions"><a class="button" href="lab/#grating">Test a new target</a>
+            <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/GRATING_PROCESS_ANALYTICS.md" target="_blank" rel="noopener noreferrer">Read the grating case study</a></div>
         </div>
         <div class="app">
           <div class="readout"><strong>Recommendation review</strong><span>Fictional data</span></div>
@@ -172,7 +146,8 @@
         <div class="context">
           <h3 id="spc-title">Does this reading need attention?</h3>
           <p>A part can meet its requirements even when a process starts to drift. I built a review that separates specification failures from process warnings.</p>
-          <a class="link" href="#limit-review">See the limit review</a>
+          <div class="case-actions"><a class="button" href="lab/#spc">Triage a signal</a>
+            <a class="link" href="#limit-review">See the limit review</a></div>
         </div>
         <div class="app">
           <div class="readout"><strong>Process chart</strong><span>Fictional data</span></div>
@@ -202,8 +177,9 @@
       <article class="decision scene" id="tools-view" aria-labelledby="tools-title">
         <div class="context">
           <h3 id="tools-title">Is it the machine or the timing?</h3>
-          <p>I built Stat Tools so engineers can compare machines and then regroup the same measurements by date.</p>
-          <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#stats" target="_blank" rel="noopener noreferrer">Try Stat Tools</a>
+          <p>When equipment runs on different days, a time trend can look like a machine difference. I built Stat Tools so engineers can compare the machines over dates they shared.</p>
+          <div class="case-actions"><a class="button" href="lab/#stats">Compare equipment</a>
+            <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#stats" target="_blank" rel="noopener noreferrer">Original comparison demo</a></div>
         </div>
         <div class="app">
           <div class="readout"><strong>Equipment comparison</strong><span>Fictional data</span></div>
@@ -236,8 +212,9 @@
       <article class="decision scene" id="cohorts-view" aria-labelledby="cohorts-title">
         <div class="context">
           <h3 id="cohorts-title">Was the wafer tested or released?</h3>
-          <p>I keep test results separate from documented release decisions. Engineers can look up a wafer without losing sight of missing evidence.</p>
-          <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/QUALIFICATION_RELIABILITY_INVESTIGATION.md" target="_blank" rel="noopener noreferrer">See the qualification case study</a>
+          <p>A recorded release can hide a missing test result. I separated test evidence from release decisions so engineers can follow up without inflating pass rates.</p>
+          <div class="case-actions"><a class="button" href="lab/#qualification">Check the records</a>
+            <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/QUALIFICATION_RELIABILITY_INVESTIGATION.md" target="_blank" rel="noopener noreferrer">See the qualification case study</a></div>
         </div>
         <div class="app">
           <div class="readout"><strong>Qualification review</strong><span>Fictional data</span></div>
@@ -263,48 +240,78 @@
           <p class="second takeaway">One wafer has a release record but no test result. Check the approval record without changing the measured pass count.</p>
         </div>
       </article>
-      <div class="below"><p>These interactive previews use invented measurements and records.</p>
-        <a class="link" href="#scan-view">Compare wafer scans</a>
+      <div class="below"><p>Quick examples use fictional data. Open a workspace tool to filter records and run the analysis.</p>
+        <a class="link" href="lab/#maps">Compare wafer scans</a>
       </div>
     </section>
 
-    <section class="investigations" id="investigations" aria-labelledby="studies-title">
+    <section class="band lean" id="lean" aria-labelledby="lean-title">
       <div class="wrap">
-        <p class="kicker">Quality investigations</p>
-        <h2 id="studies-title">What the evidence changed</h2>
-        <div class="studies">
-          <article>
-            <h3>What contributed to a resistance shift?</h3>
-            <p>My investigation with manufacturing engineers identified queue time between steps as a contributing factor. We also tested a competing explanation: variation in wafer geometry.</p>
-            <figure class="finding">
-              <figcaption>Rank correlation with geometry variation · 345 wafers</figcaption>
-              <div class="bar"><span>Initial correlation</span><meter aria-hidden="true" min="0" max="1" value="0.229">0.229</meter><b>0.229</b></div>
-              <div class="bar"><span>After adjustment</span><meter aria-hidden="true" min="0" max="1" value="0.04">0.040</meter><b>0.040</b></div>
-            </figure>
-            <p>The link nearly disappeared after accounting for average geometry, product family, timing and shared runs. Geometry variation alone was a weak lead.</p>
-            <a class="link" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/resistance/" target="_blank" rel="noopener noreferrer">Explore the geometry comparison</a>
-          </article>
-          <article>
-            <h3>Does a higher threshold current mean failure?</h3>
-            <p>I matched device readings before and after burn-in under the same test conditions. For each wafer, I compared the median after-to-before ratio with the recorded qualification result.</p>
-            <figure class="finding">
-              <figcaption>Higher threshold current after stress · Protocol 01</figcaption>
-              <div class="bar"><span>Non-pass</span><meter aria-hidden="true" min="0" max="1117" value="1041">93.2%</meter><b>93.2%</b></div>
-              <div class="bar"><span>Qualified</span><meter aria-hidden="true" min="0" max="962" value="217">22.6%</meter><b>22.6%</b></div>
-            </figure>
-            <p>The rise appeared on 1,041 of 1,117 non-passing wafers, but also on 217 of 962 qualified wafers. The direction of change alone couldn’t determine qualification.</p>
-            <a class="link" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/qualification/" target="_blank" rel="noopener noreferrer">Explore the burn-in study</a>
-          </article>
-          <article>
-            <h3>Should we change the restart procedure?</h3>
-            <p>Conditioning runs were already logged before most of the equipment starts under review. I recommended checking the actual timing, equipment state and acceptance readings before changing the procedure.</p>
-          </article>
-          <article id="limit-review">
-            <h3>Was the limit a warning or a requirement?</h3>
-            <p>During a statistical process control review, I found that two sources classified the same limit differently. I recommended confirming its intended use before changing which measurements would trigger action.</p>
-          </article>
+        <p class="kicker">Lean manufacturing</p>
+        <h2 id="lean-title">Less searching between shifts</h2>
+        <div class="gallery">
+          <div class="menu">
+            <p>Explore how teams prioritize work, record exceptions and hand off unfinished tasks.</p>
+            <div class="lean-picker" role="group" aria-label="Lean workflow">
+              <label><input type="radio" name="workflow" value="supplies" aria-controls="supplies-view" checked><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Chemical replenishment</span></label>
+              <label><input type="radio" name="workflow" value="requests" aria-controls="requests-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M8 5l9 4"/></svg>Cleanroom requests</span></label>
+              <label><input type="radio" name="workflow" value="maintenance" aria-controls="maintenance-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a6 6 0 0 1-7 5L6 21a2 2 0 0 1-3-3l7-7a6 6 0 0 1 7-8l-4 4 4 4 4-4z"/></svg>Maintenance</span></label>
+              <label><input type="radio" name="workflow" value="patrol" aria-controls="patrol-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-6"/></svg>Process patrol</span></label>
+              <label><input type="radio" name="workflow" value="handoff" aria-controls="handoff-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4"/></svg>Shift handoff</span></label>
+              <label><input type="radio" name="workflow" value="floor" aria-controls="floor-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M6 13l4-4 3 2 4-4"/></svg>Production floor display</span></label>
+              <label><input type="radio" name="workflow" value="pick" aria-controls="pick-view"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M7 12l3 3 7-7"/></svg>Chip verification</span></label>
+            </div>
+          </div>
+          <div class="slides">
+            <article class="lean-slide" id="supplies-view" aria-labelledby="supplies-title">
+              <a href="lab/#supplies" aria-label="Open chemical replenishment demo"><img src="assets/lean-supplies.svg" alt="Three-stage replenishment board with deadlines and assigned operators." width="800" height="450" loading="lazy"></a>
+              <div class="caption"><h3 id="supplies-title">Prioritize urgent deliveries</h3><p>I brought urgent refills, deadlines and status history onto one board. Staff can see who last moved each request and which deliveries are still open.</p><a class="link play" href="lab/#supplies">Manage deliveries</a></div>
+            </article>
+            <article class="lean-slide" id="requests-view" aria-labelledby="requests-title">
+              <a href="lab/#requests" aria-label="Open cleanroom requests demo"><img src="assets/lean-requests.svg" alt="Cleanroom supply request queue showing ticket and fulfillment status." width="800" height="450" loading="lazy"></a>
+              <div class="caption"><h3 id="requests-title">Track a request through fulfillment</h3><p>I connected mobile requests, photos and fulfillment in one queue. The team handled about 250 requests in one month, with a record of what was filled or couldn’t be completed.</p><a class="link play" href="lab/#requests">Submit or fulfill a ticket</a></div>
+            </article>
+            <article class="lean-slide" id="maintenance-view" aria-labelledby="maintenance-title">
+              <a href="lab/#maintenance" aria-label="Open maintenance demo"><img src="assets/lean-maintenance.svg" alt="Maintenance queue for work due by date or equipment usage." width="800" height="450" loading="lazy"></a>
+              <div class="caption"><h3 id="maintenance-title">See which equipment needs service</h3><p>I combined service due by date and by run count in one queue. Technicians can log completion against the equipment and see when the next task is due.</p><a class="link play" href="lab/#maintenance">Schedule service</a></div>
+            </article>
+            <article class="lean-slide" id="patrol-view" aria-labelledby="patrol-title">
+              <a href="lab/#patrol" aria-label="Open process patrol demo"><img src="assets/lean-patrol.svg" alt="Assigned checks showing a completed task and a station that could not be checked." width="800" height="450" loading="lazy"></a>
+              <div class="caption"><h3 id="patrol-title">Keep missed checks visible</h3><p>A missed check could look like an empty checklist. I gave inspectors a way to record why a station was unavailable without marking the work complete.</p><a class="link play" href="lab/#patrol">Run a patrol</a></div>
+            </article>
+            <article class="lean-slide" id="handoff-view" aria-labelledby="handoff-title">
+              <a href="lab/#handoff" aria-label="Open shift handoff demo"><img src="assets/lean-handoff.svg" alt="Shift summary with production counts, work in progress and a handoff note." width="800" height="450" loading="lazy"></a>
+              <div class="caption"><h3 id="handoff-title">Give the next shift a starting point</h3><p>Shift leads used to reconstruct the handoff from several reports. I put production totals, open work and notes into a single reviewable draft for each shift.</p><a class="link play" href="lab/#handoff">Prepare a shift report</a></div>
+            </article>
+            <article class="lean-slide" id="floor-view" aria-labelledby="floor-title">
+              <a href="lab/#floor" aria-label="Open production floor display demo"><img src="assets/lean-floor.svg" alt="Production checkpoints and projected delays for fictional production queues." width="800" height="450" loading="lazy"></a>
+              <div class="caption"><h3 id="floor-title">Spot work at risk of delay</h3><p>I replaced repeated status searches with a shared view of production checkpoints. Leads can see which work is at risk and decide what to move next.</p><a class="link play" href="lab/#floor">Flag a delay</a></div>
+            </article>
+            <article class="lean-slide scene" id="pick-view" aria-labelledby="pick-title">
+              <div class="pick-ui">
+                <div class="readout"><strong>Chip pick check</strong><span>Fictional data</span></div>
+                <div class="pick-context">Order Oak 7 &nbsp; / &nbsp; Wafer Blue 2</div>
+                <div class="choice"><strong>Scanned chip</strong><div class="switch" role="group" aria-label="Chip on scanned record">
+                  <label><input type="radio" name="chip" value="first" checked><span>C13</span></label>
+                  <label><input type="radio" name="chip" value="second"><span>C12</span></label>
+                </div></div>
+                <div class="verdict"><span class="first">Mismatch: C13 is not on this pick list</span><span class="second">Match: C12 is on this pick list</span></div>
+                <table>
+                  <thead><tr><th scope="col">Pick list</th><th scope="col">Wafer</th><th scope="col">Order</th></tr></thead>
+                  <tbody><tr><td>C11</td><td>Blue 2</td><td>Oak 7</td></tr><tr><td>C12</td><td>Blue 2</td><td>Oak 7</td></tr></tbody>
+                </table>
+              </div>
+              <div class="caption"><h3 id="pick-title">Catch a mismatch before testing</h3>
+                <p class="first">The wafer and work order agree, but the chip doesn’t. Check the label and pick list before testing the material.</p>
+                <p class="second">The chip matches the record. The operator still needs to check the marking and wafer label on the physical material.</p>
+                <a class="link play" href="lab/#pick">Verify a chip</a>
+              </div>
+            </article>
+          </div>
         </div>
-        <p class="note">The two linked studies use anonymized observed data. The app previews use fictional data.</p>
+        <div class="below"><p>Select an image to open the working demo. All changes stay in your browser tab.</p>
+          <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/LEAN_DIGITAL_OPERATIONS.md" target="_blank" rel="noopener noreferrer">Lean case study</a>
+        </div>
       </div>
     </section>
 
@@ -318,12 +325,12 @@
           <h3 id="yield-title">Manufacturing Yield Platform</h3>
           <p>I built the Yield Dashboard so engineers can trace a drop from a weekly trend to the affected work orders, wafers, and chips. A failure breakdown shows where to look first.</p>
           <figure>
-            <a class="preview yield-preview" href="assets/yield-review.png" aria-label="View full synthetic Yield Dashboard breakdown"><img src="assets/yield-review.png" width="1600" height="950" loading="lazy" alt="Failure categories ranked beside a weekly yield trend in the synthetic dashboard."></a>
+            <a class="preview yield-preview" href="lab/#yield" aria-label="Explore yield by day, failure category and wafer"><img src="assets/yield-review.png" width="1600" height="950" loading="lazy" alt="Failure categories ranked beside a weekly yield trend in the synthetic dashboard."></a>
             <figcaption>Yield Dashboard · Synthetic data</figcaption>
           </figure>
-          <p>The dashboard refreshes automatically. If a refresh fails, the last validated dataset stays available.</p>
+          <p>The dashboard refreshes automatically. If a refresh fails, engineers can still use the last validated dataset.</p>
           <div class="evidence"><strong>34 months</strong> of inspection history, <strong>600M+</strong> stored test-parameter values, and <strong>17,000+</strong> wafers in prepared yield records.<small>November 4, 2026 snapshot. Values count individual measurements, not tests or chips.</small></div>
-          <div class="project-links"><a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/YIELD.md" target="_blank" rel="noopener noreferrer">Yield case study</a> <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-analytics-platform" target="_blank" rel="noopener noreferrer">GitHub repository</a> <a class="link" href="assets/yield-summary.png">Dashboard overview</a></div>
+          <div class="project-links"><a class="link" href="lab/#yield">Investigate a yield drop</a> <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/YIELD.md" target="_blank" rel="noopener noreferrer">Yield case study</a> <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-analytics-platform" target="_blank" rel="noopener noreferrer">GitHub repository</a> <a class="link" href="assets/yield-summary.png">Dashboard overview</a></div>
         </article>
         <article class="project" aria-labelledby="platform-title">
           <h3 id="platform-title">Manufacturing Application Platform</h3>
@@ -334,7 +341,7 @@
           </figure>
           <p>I manage updates, health monitoring, and recovery across two servers, with manual failover if one goes down.</p>
           <div class="evidence"><strong>6,136</strong> app opens &amp; reloads in about eight weeks, including <strong>3,270</strong> in October.<small>Sept 11–Nov 6, 2026. From Oct 16–Nov 6, logs recorded 339 distinct client addresses, not a count of people.</small></div>
-          <div class="project-links"><a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#stats" target="_blank" rel="noopener noreferrer">Try Stat Tools</a> <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#maps" target="_blank" rel="noopener noreferrer">Wafer maps</a> <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#process" target="_blank" rel="noopener noreferrer">Process analysis</a> <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/MANUFACTURING_APPLICATION_PLATFORM.md" target="_blank" rel="noopener noreferrer">GitHub case study</a></div>
+          <div class="project-links"><a class="link" href="lab/#floor">Open the workspace</a> <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#stats" target="_blank" rel="noopener noreferrer">Stat Tools</a> <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#maps" target="_blank" rel="noopener noreferrer">Wafer maps</a> <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#process" target="_blank" rel="noopener noreferrer">Process analysis</a> <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/MANUFACTURING_APPLICATION_PLATFORM.md" target="_blank" rel="noopener noreferrer">GitHub case study</a></div>
         </article>
       </div>
     </section>

@@ -81,6 +81,17 @@ h3 { font-size: clamp(1.26rem, 1.75vw, 1.52rem); line-height: 1.22; letter-spaci
 .below { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 24px; flex-wrap: wrap; margin-top: 22px; }
 .below p { color: var(--slate); font-size: .91rem; }
 
+/* Workflows open at the relevant step in the separate simulation. */
+.button.secondary { background: white; color: var(--blue); border: 1px solid #a7bed9; }
+.button.secondary:hover { background: var(--wash); }
+.inspect, .play { display: inline-block; margin-top: 13px; }
+.actions { gap: 10px 14px; }
+.case-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.nav-links a:last-child { color: var(--blue); font-weight: 700; }
+.lean-slide a img { transition: filter .15s ease; }
+.lean-slide a:hover img { filter: brightness(.965); }
+.context p + p { margin-top: -6px; }
+#scan-title { font-size: 1.08rem; }
 /* Lean workflow gallery */
 .gallery { display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: clamp(26px, 4.5vw, 75px); }
 .menu p { color: var(--slate); margin-bottom: 16px; }
@@ -99,7 +110,7 @@ h3 { font-size: clamp(1.26rem, 1.75vw, 1.52rem); line-height: 1.22; letter-spaci
 .gallery:has([value="handoff"]:checked) #handoff-view,
 .gallery:has([value="floor"]:checked) #floor-view,
 .gallery:has([value="pick"]:checked) #pick-view { display: block; }
-.lean-slide > a { display: block; cursor: zoom-in; }
+.lean-slide > a { display: block; cursor: pointer; }
 .lean-slide > a:focus-visible { outline-offset: -4px; }
 .lean-slide img { width: 100%; }
 .caption { padding: 20px 26px 23px; border-top: 1px solid var(--line); }
@@ -223,7 +234,7 @@ footer { background: var(--ink); color: white; }
   .metric-line span, .app-strip { font-size: .875rem; }
   th, td { padding: 6px 5px; font-size: .9rem; }
   .bar { grid-template-columns: 8.8em 1fr 3.6em; font-size: .875rem; gap: 6px; }
-  .nav-links a:last-child { display: none; }
+  .nav-links a:nth-child(4) { display: none; }
 }
 @media (max-width: 520px) {
   .hero { padding-block: 28px 38px; gap: 24px; }
@@ -236,7 +247,7 @@ footer { background: var(--ink); color: white; }
   h1 { font-size: 8.9vw; margin: 9px 0 14px; }
   .lede { font-size: 1rem; }
   .actions { margin-top: 18px; }
-  .actions .link { display: none; }
+  .actions .button { padding: 11px 12px; font-size:.9rem; }
   .screen { padding: 12px 6px; }
   .readout h2, .choice strong, .app .readout strong { font-size: .92rem; }
   .readout span { font-size: .79rem; }

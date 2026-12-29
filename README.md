@@ -2,13 +2,21 @@
 
 **[Visit the website](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/)**
 
-A one-page portfolio of semiconductor quality engineering. Three areas lead into the Manufacturing Yield Platform and the Manufacturing Application Platform that support the work.
+I investigate semiconductor quality problems and build tools that help engineers and shift leads act on the findings. The [portfolio](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/) pairs investigation results with decisions, then shows how process controls and daily operations work on the floor.
 
-- **Lean manufacturing:** six illustrated workflows and an interactive chip check cover priorities, handoffs, maintenance and fulfillment.
-- **Process control and decision-making:** compare inspections, change a process target, distinguish control limits from specification limits, regroup equipment measurements and compare test evidence with release records.
-- **Investigations:** review resistance, burn-in, equipment restarts and a conflicting limit definition. Recommendations are distinct from implemented changes.
+## Try a decision
 
-The app views are independent recreations with invented data. The [resistance study](https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/resistance/) provides the fixed 345-wafer rank correlations; it does not establish the separate queue-time finding. In the [burn-in study](https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/qualification/), select Protocol 01 across all weeks. Count wafers with a median paired threshold-current ratio above 1 within each recorded outcome: 1,041 of 1,117 across both non-pass groups and 217 of 962 qualified. These are wafer comparisons, not chip yield.
+The [manufacturing workspace](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/) contains 13 interactive tools. Three starting points:
+
+- **[Trace a yield loss](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/#yield).** Select April 9, narrow the list to surface failures and open a wafer. Compare incoming and later inspections at the same chip position. Was the defect there before processing?
+- **[Review a setting change](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/#grating).** Check the fit, exclude a wafer with repeated visits and change the target. See when a tool has enough evidence to propose a setting and when the proposal is withheld.
+- **[Prepare a shift handoff](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/lab/#floor).** Flag delayed work, review the shift totals, add a note and preview the report. Sending is simulated.
+
+All workspace records, limits and operating rules are fictional. Entries stay in memory in this tab; reload or use **Reset demo** to start over. Attachments use sample illustrations. No files are uploaded, messages delivered or production systems contacted. CSV exports are generated in the browser.
+
+## Reading the investigations
+
+The [resistance study](https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/resistance/) provides the fixed 345-wafer rank correlations; the comparison tests whether an apparent relationship holds within a more comparable population. In the [burn-in study](https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/qualification/), select Protocol 01 across all weeks. Count wafers with a median paired threshold-current ratio above 1 within each recorded outcome: 1,041 of 1,117 across both non-pass groups and 217 of 962 qualified. These are wafer comparisons, not chip yield.
 
 - [Full engineering portfolio](https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio)
 - [Manufacturing Yield Platform](https://github.com/4sy8zwp9hz-netizen/manufacturing-analytics-platform)
@@ -18,14 +26,15 @@ This is a separate website repository. It does not replace or modify the linked 
 
 ## Development
 
-The website is plain HTML, CSS, and local images, with no JavaScript, dependency installation, or build step. Python 3.11+ is sufficient for validation and local preview.
+The landing page is script-free. The workspace uses browser-native JavaScript modules. Use Python 3.11+ and Node.js 22+; no package installation or build step is needed.
 
 ```sh
 python tools/validate_site.py
+node --test tests/*.test.mjs
 python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Open `http://127.0.0.1:8765/`. For a project-path preview, serve the repository's parent directory and open `/matthew-chung-portfolio/dist/`.
+Open `http://127.0.0.1:8765/` or `http://127.0.0.1:8765/lab/#yield`. Serve over HTTP so the browser can load ES modules.
 
 ## Deployment
 
@@ -42,8 +51,10 @@ No proprietary source, credentials, internal endpoints, production records, or p
 ## Structure
 
 ```text
-dist/                   Published HTML, CSS, and assets
-tools/validate_site.py  Dependency-free validation
+dist/                   Published portfolio and local assets
+dist/lab/               Interactive workspace, models and simulated workflows
+tests/                  Calculation, decision and workflow tests
+tools/validate_site.py  Page, link and public-boundary checks
 .github/workflows/     Validation and Pages deployment
 ```
 

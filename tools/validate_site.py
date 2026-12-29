@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 import unittest
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,13 +14,13 @@ SITE_URL = "https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/"
 
 
 class Page(HTMLParser):
-    def __init__(self):
+    def __init__(self, source=HTML):
         super().__init__(convert_charrefs=True)
         self.elements = []
         self.text_nodes = []
         self.headings = {}
         self.current_heading = None
-        self.feed(HTML)
+        self.feed(source)
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -58,6 +59,8 @@ class SiteChecks(unittest.TestCase):
                 if url.path:
                     target = (DIST / unquote(url.path)).resolve()
                     self.assertTrue(target.is_relative_to(DIST.resolve()), value)
+                    if target.is_dir():
+                        target = target / 'index.html'
                     self.assertTrue(target.is_file(), value)
                 elif url.fragment:
                     self.assertIn(url.fragment, ids, value)
@@ -108,7 +111,7 @@ class SiteChecks(unittest.TestCase):
 
     def test_utf8_and_no_source_configuration_in_public_artifact(self):
         for path in DIST.rglob("*"):
-            if path.suffix in {".html", ".css", ".svg"}:
+            if path.suffix in {".html", ".css", ".svg", ".mjs"}:
                 text = path.read_text(encoding="utf-8")
                 self.assertNotIn("\ufffd", text, str(path))
                 self.assertFalse(any(ord(c) < 32 and c not in "\n\r\t" for c in text), str(path))
@@ -165,7 +168,7 @@ class SiteChecks(unittest.TestCase):
         for path in previews:
             content = path.read_text(encoding="utf-8")
             self.assertIn(f'src="assets/{path.name}"', HTML)
-            self.assertIn(f'href="assets/{path.name}"', HTML)
+            self.assertIn(f'href="lab/#{path.stem.removeprefix("lean-")}"', HTML)
             self.assertIn("Fictional data", content)
             svg = ET.fromstring(content)
             self.assertEqual(svg.get("viewBox"), "0 0 800 450")
@@ -178,7 +181,7 @@ class SiteChecks(unittest.TestCase):
 
     def test_three_pillars_and_evidence(self):
         anchors = [attrs["id"] for tag, attrs in self.elements if tag == "section"]
-        sequence = ["lean", "process", "investigations", "flagships"]
+        sequence = ["investigations", "process", "lean", "flagships"]
         self.assertEqual([key for key in anchors if key in sequence], sequence)
         bars = [attrs for tag, attrs in self.elements if tag == "meter"]
         self.assertEqual(len(bars), 4)
@@ -208,13 +211,41 @@ class SiteChecks(unittest.TestCase):
         self.assertFalse(any(tag in {"script", "iframe", "form"} for tag, _ in self.elements))
         self.assertIn("connect-src 'none'", HTML)
         for path in DIST.rglob("*"):
-            if path.suffix not in {".html", ".css", ".svg"}:
+            if path.suffix not in {".html", ".css", ".svg", ".mjs"}:
                 continue
             content = path.read_text(encoding="utf-8")
             self.assertNotRegex(content, r"(?:10|192\.168|172\.(?:1[6-9]|2[0-9]|3[01]))\.\d+\.\d+")
             self.assertNotRegex(content, r"(?:ghp_|github_pat_|sk-proj-)[A-Za-z0-9_]+")
             self.assertNotIn("C:\\Users", content)
             self.assertNotIn("aoi_apps_portal_server", content)
+
+    def test_isolated_workspace_and_deep_links(self):
+        lab = DIST / "lab"
+        page = (lab / "index.html").read_text(encoding="utf-8")
+        for rule in ("connect-src 'none'", "object-src 'none'", "form-action 'none'",
+                     "script-src 'self'", "base-uri 'none'"):
+            self.assertIn(rule, page)
+        for tag, attrs in Page(page).elements:
+            if tag == "script":
+                self.assertEqual(attrs, {"type": "module", "src": "app.mjs"})
+            for key in ("src", "href"):
+                if key in attrs:
+                    url = urlsplit(attrs[key])
+                    self.assertFalse(url.scheme or url.netloc)
+                    asset = (lab / unquote(url.path)).resolve()
+                    self.assertTrue(asset.is_relative_to(DIST.resolve()))
+                    self.assertTrue(asset.exists())
+        code = (lab / "app.mjs").read_text(encoding="utf-8")
+        routes = set(re.findall(r'^  (\w+): \["(?:quality|operations|service)",', code, re.M))
+        self.assertEqual(len(routes), 13)
+        links = {a["href"].split("#")[-1] for tag, a in self.elements
+                 if tag == "a" and a["href"].startswith("lab/#")}
+        self.assertEqual(links, routes)
+        for module in lab.glob("*.mjs"):
+            source = module.read_text(encoding="utf-8")
+            self.assertNotRegex(source, r"\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|eval)\b")
+            for dep in re.findall(r'''from ['"]([^'"]+)['"]''', source):
+                self.assertTrue(dep.startswith("./") and (lab / dep).is_file(), dep)
 
     def test_svg_well_formed_and_css_braces_balanced(self):
         for path in (DIST / "assets").glob("*.svg"):

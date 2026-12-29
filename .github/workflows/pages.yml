@@ -29,6 +29,8 @@ jobs:
           python-version: '3.12'
       - name: Validate content, links, assets, and public boundaries
         run: python tools/validate_site.py
+      - name: Test fictional models and workflow behavior
+        run: node --test tests/*.test.mjs
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
