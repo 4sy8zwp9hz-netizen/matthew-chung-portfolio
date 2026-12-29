@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Matthew Chung — quality engineering, manufacturing investigations, and the software platforms that turn evidence into action. Explore case studies, public demos, and GitHub repositories.">
+  <meta name="description" content="Matthew Chung, semiconductor quality engineer. Explore wafer investigations, interactive manufacturing examples and two software platforms.">
   <meta name="theme-color" content="#245eb5">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:title" content="Matthew Chung | Quality Engineering">
-  <meta property="og:description" content="Investigations that guide decisions. Platforms that make the work repeatable.">
+  <meta property="og:description" content="Follow a wafer investigation, compare scans, and try the tools behind manufacturing decisions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/">
   <meta property="og:image" content="https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/assets/linked-wafer-maps.png">
@@ -21,97 +21,167 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead">
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="wordmark" href="#top"><span class="monogram" aria-hidden="true">MC</span>Matthew Chung</a>
-      <div class="nav-links"><a href="#investigations">Investigations</a><a href="#flagships">Flagships</a><a class="nav-github" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">GitHub portfolio <span aria-hidden="true">↗</span></a></div>
+      <a class="wordmark" href="#top" aria-label="Matthew Chung"><img src="assets/matthew-chung-headshot.jpg" width="48" height="48" alt="Matthew Chung — AI-generated headshot"><span>Matthew Chung</span></a>
+      <div class="nav-links"><a href="#examples">Interactive tools</a><a href="#investigations">Investigations</a><a href="#flagships">Platforms</a><a href="#contact">Contact</a></div>
+      <a class="nav-github" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">GitHub portfolio</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
       <div class="intro" id="quality">
-        <div class="identity">
-          <img src="assets/matthew-chung-headshot.jpg" width="80" height="80" alt="Matthew Chung — AI-generated headshot">
-          <div><strong>Matthew Chung</strong><p>Semiconductor manufacturing</p></div>
-        </div>
-        <h1 id="hero-title">Quality engineering<br>on the factory floor.</h1>
-        <p class="lede">I investigate why manufacturing results change, qualify suppliers, and conduct technical audits. When the evidence is scattered across systems, I build tools that let engineers follow it from a process step down to an individual chip.</p>
-        <div class="actions"><a class="button" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/resistance/" target="_blank" rel="noopener noreferrer">Open a wafer investigation <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">View GitHub portfolio <span aria-hidden="true">↗</span></a></div>
-        <p class="ownership">I work with process, database, and IT teams from problem definition through rollout and support. <a class="text-link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/ENGINEERING_LEADERSHIP.md" target="_blank" rel="noopener noreferrer">My role and ownership <span aria-hidden="true">↗</span></a></p>
+        <p class="kicker">Semiconductor manufacturing</p>
+        <h1 id="hero-title">Quality engineering<br><span>on the factory floor.</span></h1>
+        <p class="lede">I investigate yield loss, qualify suppliers, and conduct technical audits. I also build and run the software engineers use to trace a problem from a process step down to a single chip.</p>
+        <div class="actions"><a class="button" href="#investigations">Explore investigations</a><a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">View GitHub portfolio</a></div>
+        <p class="byline"><a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/ENGINEERING_LEADERSHIP.md" target="_blank" rel="noopener noreferrer">How I work with process, database, and IT teams</a></p>
       </div>
 
-      <section class="casebook" id="investigations" aria-labelledby="studies-title">
-        <div class="casebook-header"><h2 id="studies-title">Selected investigations</h2></div>
-        <article class="lead-study">
-          <p class="kicker">01 &nbsp;/&nbsp; Process investigation</p>
-          <h3>Did wafer geometry explain a shift in electrical resistance?</h3>
-          <p>Across 345 wafers, geometry variation looked like a possible lead. Once I accounted for average geometry, product family, timing, and shared process runs, the relationship nearly disappeared.</p>
-          <details><summary>See the comparison</summary>
-          <dl class="finding" aria-label="Rank association between geometry variability and resistance, full cohort of 345 wafers">
-            <div><dt>Before adjustment</dt><dd>0.229</dd></div>
-            <div><dt>After adjustment</dt><dd>0.040</dd></div>
-          </dl>
-          <p class="finding-key">Rank association across the same 345 wafers. A value near zero indicates little relationship in their rankings.</p></details>
-          <a class="text-link" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/resistance/" target="_blank" rel="noopener noreferrer">Explore the resistance study <span aria-hidden="true">↗</span></a>
+      <section id="examples" class="workbench" aria-label="Interactive examples with fictional data">
+        <div class="tool-picker" role="group" aria-label="Choose an engineering example">
+            <label><input type="radio" name="tool" value="scan" aria-controls="scan-view" checked><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 4v16m6-16v16M4 9h16M4 15h16"/></svg>Wafer scans</span></label>
+            <label><input type="radio" name="tool" value="spc" aria-controls="spc-view"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18M5 13l5-5 4 6 6-9"/></svg>Process control</span></label>
+            <label><input type="radio" name="tool" value="pick" aria-controls="pick-view"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M7 12l3 3 7-7"/></svg>Pick check</span></label>
+        </div>
+        <article class="scene scan" id="scan-view" aria-labelledby="scan-title">
+          <div class="screen">
+            <div class="readout"><h2 id="scan-title">Linked inspection maps</h2><span>Fictional data</span></div>
+            <div class="plot">
+              <img src="assets/scan-pair.svg" width="540" height="242" alt="Two scans show clustered inspection marks in the upper right. Only wafer A also has a lower-left cluster.">
+              <span class="cursor left" aria-hidden="true"></span><span class="cursor right" aria-hidden="true"></span>
+            </div>
+            <div class="map-key"><span>Wafer A</span><span>Wafer B</span></div>
+          </div>
+          <div class="outcome">
+            <div class="choice"><strong>Compare a region</strong><div class="switch" role="group" aria-label="Map region">
+              <label><input type="radio" name="region" value="first" checked><span>Upper right</span></label>
+              <label><input type="radio" name="region" value="second"><span>Lower left</span></label>
+            </div></div>
+            <p class="first">The cluster appears on both wafers. I’d check which process steps they shared before attributing it to a tool.</p>
+            <p class="second">Only wafer A has a cluster here. I’d check its individual history before widening the investigation.</p>
+          </div>
         </article>
-        <article class="second-study">
-          <p class="kicker">02 &nbsp;/&nbsp; Reliability investigation</p>
-          <h3>What changed during burn-in?</h3>
-          <p>I paired measurements taken before and after stress under matching test conditions. That let me compare how devices changed without mistaking a shift for a qualification failure.</p>
-          <a class="text-link" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/qualification/" target="_blank" rel="noopener noreferrer">Explore the qualification study <span aria-hidden="true">↗</span></a>
+
+        <article class="scene spc" id="spc-view" aria-labelledby="spc-title">
+          <div class="screen">
+            <div class="readout"><h2 id="spc-title">Process stability</h2><span>Fictional data</span></div>
+            <div class="plot">
+              <svg viewBox="0 0 540 242" role="img" aria-label="The last reading, 103, exceeds the upper control limit of 102 but stays below the upper specification of 105.">
+                <path d="M22 121H518" stroke="#466581" stroke-dasharray="3 5"/>
+                <g class="first"><rect x="22" width="496" y="83" height="76" fill="#164962"/>
+                  <path d="M22 83H518M22 159H518" stroke="#69e4da" stroke-width="2" stroke-dasharray="7 5"/>
+                  <text x="24" y="73">Upper control limit: 102</text><text x="24" y="183">Lower control limit: 98</text></g>
+                <g class="second"><rect x="22" width="496" y="26" height="190" fill="#164962"/>
+                  <path d="M22 26H518M22 216H518" stroke="#69e4da" stroke-width="2" stroke-dasharray="7 5"/>
+                  <text x="24" y="50">Upper specification: 105</text><text x="24" y="204">Lower specification: 95</text></g>
+                <polyline points="24,123 57,115 90,134 123,111 156,127 189,119 222,105 255,128 288,119 321,126 354,109 387,99 420,115 453,89 486,64" stroke="#a8d8ff" fill="none" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="486" cy="64" r="8" fill="#ffc374" stroke="#0c213a" stroke-width="3"/><text x="476" y="51" text-anchor="end">103</text>
+              </svg>
+            </div>
+            <div class="plot-key">Consecutive readings in relative units</div>
+          </div>
+          <div class="outcome">
+            <div class="choice"><strong>Compare limits</strong><div class="switch" role="group" aria-label="Limit type">
+              <label><input type="radio" name="limits" value="first" checked><span>Control</span></label>
+              <label><input type="radio" name="limits" value="second"><span>Specification</span></label>
+            </div></div>
+            <p class="first">The latest reading exceeds the control limit. I’d investigate what changed in the process, even though the part is still in spec.</p>
+            <p class="second">The same reading meets the specification. Passing inspection alone doesn’t tell us whether the process is stable.</p>
+          </div>
         </article>
-        <p class="casebook-note">Both studies use anonymized observed data.</p>
+
+        <article class="scene pick" id="pick-view" aria-labelledby="pick-title">
+          <div class="screen">
+            <div class="readout"><h2 id="pick-title">Chip verification</h2><span>Fictional data</span></div>
+            <div class="pick-body">
+              <table>
+                <thead><tr><th scope="col">Field</th><th scope="col">Pick list</th><th scope="col">Scanned</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Order</th><td>OAK 7</td><td>OAK 7</td></tr>
+                  <tr><th scope="row">Wafer</th><td>BLUE 2</td><td>BLUE 2</td></tr>
+                  <tr><th scope="row">Chip</th><td>C12</td><td><span class="first">C13</span><span class="second">C12</span></td></tr>
+                </tbody>
+              </table>
+              <div class="verdict"><span class="first">Chip mismatch</span><span class="second">Records match</span></div>
+            </div>
+          </div>
+          <div class="outcome">
+            <div class="choice"><strong>Check a chip</strong><div class="switch" role="group" aria-label="Chip on scanned record">
+              <label><input type="radio" name="chip" value="first" checked><span>C13</span></label>
+              <label><input type="radio" name="chip" value="second"><span>C12</span></label>
+            </div></div>
+            <p class="first">The wafer and work order match, but the chip doesn’t. I’d check the material label and pick list before testing.</p>
+            <p class="second">The records agree on all three fields. The operator still needs to verify the label on the physical material.</p>
+          </div>
+        </article>
       </section>
     </section>
 
-    <section id="flagships" class="platforms" aria-labelledby="platforms-title">
+    <section class="investigations" id="investigations" aria-labelledby="studies-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Flagship systems</p>
-          <h2 id="platforms-title">The tools behind the investigations</h2>
-          <p>I built one system to connect the manufacturing evidence and another to put engineering tools in the hands of the people using it.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project" aria-labelledby="yield-title">
-            <header><p class="kicker">01 &nbsp;/&nbsp; Trace a yield loss</p><h3 id="yield-title">Manufacturing Yield Platform</h3></header>
-            <figure>
-              <a class="preview wafer-preview" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/YIELD.md" target="_blank" rel="noopener noreferrer" aria-label="Read how engineers use the Yield Dashboard"><img src="assets/linked-wafer-maps.png" width="1600" height="900" loading="lazy" alt="Three fictional wafer maps highlight the same chip locations across inspection, electrical test, and reliability."></a>
-              <figcaption>Synthetic illustration · Follow the same chips across measurements.</figcaption>
-            </figure>
-            <div class="project-copy">
-              <p>When yield drops, engineers can trace the loss to a process step, work order, wafer, or chip. Linked maps show whether inspection and test patterns occur at the same locations.</p>
-              <p>The dashboard refreshes automatically and keeps the last validated data available if a refresh fails.</p>
-              <div class="evidence"><strong>34 months</strong> of inspection history, <strong>600M+</strong> stored test-parameter values, and <strong>17,000+</strong> wafers in prepared yield records.<small>November 4, 2026 snapshot. Values are individual measurements, not tests or chips.</small></div>
-              <div class="project-links"><a class="text-link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/YIELD.md" target="_blank" rel="noopener noreferrer">Yield case study <span aria-hidden="true">↗</span></a> <a class="text-link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-analytics-platform" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span></a> <a class="text-link" href="assets/yield-summary.png">View dashboard screenshot</a></div>
-            </div>
+        <p class="kicker">Selected investigations</p>
+        <h2 id="studies-title">How I investigate a process change</h2>
+        <div class="studies">
+          <article>
+            <h3>Did geometry explain the resistance shift?</h3>
+            <p>Across 345 wafers, the apparent link to geometry variation nearly disappeared after I accounted for average geometry, product family, timing, and shared process runs.</p>
+            <details><summary>See the comparison</summary><p>Rank correlation fell from 0.229 to 0.040 on the same wafers. Geometry variation alone was a weak lead.</p></details>
+            <a class="link" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/resistance/" target="_blank" rel="noopener noreferrer">Explore resistance data</a>
           </article>
+          <article>
+            <h3>Did a change during burn-in mean failure?</h3>
+            <p>I paired device measurements before and after stress under matching test conditions. I compared those shifts with recorded qualification outcomes instead of treating every change as a failure.</p>
+            <a class="link" href="https://4sy8zwp9hz-netizen.github.io/webpage_presentation_example/studies/qualification/" target="_blank" rel="noopener noreferrer">Explore the burn-in study</a>
+          </article>
+          <article>
+            <h3>Which measurements belong to the same cycle?</h3>
+            <p>An 8D investigation led me to build a tool that pairs measurements across repeated grating process steps. Engineers can review the evidence behind a proposed setting before approving a change.</p>
+            <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/GRATING_PROCESS_ANALYTICS.md" target="_blank" rel="noopener noreferrer">Read the process case study</a>
+          </article>
+        </div>
+        <p class="note">The resistance and burn-in studies use anonymized observed data. The interactive tools use fictional examples.</p>
+      </div>
+    </section>
 
-          <article class="project" aria-labelledby="platform-title">
-            <header><p class="kicker">02 &nbsp;/&nbsp; Compare equipment in a browser</p><h3 id="platform-title">Manufacturing Application Platform</h3></header>
-            <figure>
-              <a class="preview tools-preview" href="https://engineering-workspace-demo.holykungfu.chatgpt.site/#stats" target="_blank" rel="noopener noreferrer" aria-label="Try the fictional Stat Tools equipment comparison"><img src="assets/platform-stat-tools.jpg" width="1265" height="1130" loading="lazy" alt="Stat Tools compares measurements by equipment and plots the same wafers over time."></a>
-              <figcaption>Independent fictional-data demo · Compare equipment and check the timing.</figcaption>
-            </figure>
-            <div class="project-copy">
-              <p>Engineers use one browser portal to query measurements, compare equipment, examine wafer maps, and complete shift handoffs. They don’t need to install separate tools.</p>
-              <p>I operate the shared hosting, updates, monitoring, and recovery, including manual failover between two servers.</p>
-              <div class="evidence"><strong>6,136</strong> app opens &amp; reloads in about eight weeks, including <strong>3,270</strong> in October.<small>Sept 11–Nov 6, 2026. In the shorter Oct 16–Nov 6 logging window, 339 distinct client addresses were recorded, not a count of people.</small></div>
-              <div class="project-links"><a class="text-link" href="https://engineering-workspace-demo.holykungfu.chatgpt.site/#stats" target="_blank" rel="noopener noreferrer">Try Stat Tools <span aria-hidden="true">↗</span></a> <a class="text-link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/MANUFACTURING_APPLICATION_PLATFORM.md" target="_blank" rel="noopener noreferrer">GitHub case study <span aria-hidden="true">↗</span></a></div>
-              <p class="more-tools">Also in the demo: <a class="text-link" href="https://engineering-workspace-demo.holykungfu.chatgpt.site/#maps" target="_blank" rel="noopener noreferrer">Wafer maps <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://engineering-workspace-demo.holykungfu.chatgpt.site/#process" target="_blank" rel="noopener noreferrer">Process analysis <span aria-hidden="true">↗</span></a></p>
-            </div>
-          </article>
-        </div>
+    <section id="flagships" class="wrap platforms" aria-labelledby="platforms-title">
+      <div class="section-head">
+        <p class="kicker">Two flagship platforms</p>
+        <h2 id="platforms-title">The software behind the work</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project" aria-labelledby="yield-title">
+          <h3 id="yield-title">Manufacturing Yield Platform</h3>
+          <p>I built the Yield Dashboard so engineers can trace a drop from a weekly trend to the affected work orders, wafers, and chips. A failure breakdown shows where to look first.</p>
+          <figure>
+            <a class="preview yield-preview" href="assets/yield-review.png" aria-label="View full synthetic Yield Dashboard breakdown"><img src="assets/yield-review.png" width="1600" height="950" loading="lazy" alt="Failure categories ranked beside a weekly yield trend in the synthetic dashboard."></a>
+            <figcaption>Yield Dashboard · Synthetic data</figcaption>
+          </figure>
+          <p>The dashboard refreshes automatically. If a refresh fails, the last validated dataset stays available.</p>
+          <div class="evidence"><strong>34 months</strong> of inspection history, <strong>600M+</strong> stored test-parameter values, and <strong>17,000+</strong> wafers in prepared yield records.<small>November 4, 2026 snapshot. Values count individual measurements, not tests or chips.</small></div>
+          <div class="project-links"><a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/YIELD.md" target="_blank" rel="noopener noreferrer">Yield case study</a> <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-analytics-platform" target="_blank" rel="noopener noreferrer">GitHub repository</a> <a class="link" href="assets/yield-summary.png">Dashboard overview</a></div>
+        </article>
+        <article class="project" aria-labelledby="platform-title">
+          <h3 id="platform-title">Manufacturing Application Platform</h3>
+          <p>I built and operate one browser portal where engineers can query measurements, compare equipment, review wafer maps, and complete shift handoffs without separate installations.</p>
+          <figure>
+            <a class="preview tools-preview" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#stats" target="_blank" rel="noopener noreferrer" aria-label="Try the fictional Stat Tools equipment comparison"><img src="assets/platform-stat-tools.jpg" width="1265" height="1130" loading="lazy" alt="Measurements grouped by equipment and plotted over time for the same wafers."></a>
+            <figcaption>Stat Tools · Independent fictional-data demo</figcaption>
+          </figure>
+          <p>I manage updates, health monitoring, and recovery across two servers, with manual failover if one goes down.</p>
+          <div class="evidence"><strong>6,136</strong> app opens &amp; reloads in about eight weeks, including <strong>3,270</strong> in October.<small>Sept 11–Nov 6, 2026. From Oct 16–Nov 6, logs recorded 339 distinct client addresses, not a count of people.</small></div>
+          <div class="project-links"><a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#stats" target="_blank" rel="noopener noreferrer">Try Stat Tools</a> <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#maps" target="_blank" rel="noopener noreferrer">Wafer maps</a> <a class="link" href="https://engineering-workspace-demo.matthewvchung.chatgpt.site/#process" target="_blank" rel="noopener noreferrer">Process analysis</a> <a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio/blob/main/case-studies/MANUFACTURING_APPLICATION_PLATFORM.md" target="_blank" rel="noopener noreferrer">GitHub case study</a></div>
+        </article>
       </div>
     </section>
 
     <aside class="personal wrap" aria-labelledby="personal-title">
-      <div><p class="kicker">Personal project</p><h2 id="personal-title">Small-group schedule &amp; attendance</h2><p>A mobile-friendly app hosted on Google Cloud Run, with Google Sheets as a low-cost backend.</p></div>
-      <div><a class="text-link" href="https://small-group-demo.orange-rat-4119.chatgpt.site" target="_blank" rel="noopener noreferrer">Try the fictional demo <span aria-hidden="true">↗</span></a><small>Separate browser-only demo · No live group data</small></div>
+      <div><p class="kicker">Personal project</p><h2 id="personal-title">Small-group schedule &amp; attendance</h2><p>A mobile-friendly app hosted on Google Cloud Run with Google Sheets as a low-cost backend.</p></div>
+      <div><a class="link" href="https://small-group-demo.matthewvchung.chatgpt.site/" target="_blank" rel="noopener noreferrer">Try the fictional demo</a><small>Separate browser-only demo · No live group data</small></div>
     </aside>
   </main>
-
   <footer id="contact"><div class="wrap footer">
-    <div><strong>Matthew Chung</strong><p>Quality engineering · Semiconductor manufacturing</p></div>
-    <nav aria-label="Contact and portfolio"><a class="text-link" href="mailto:matthewvchung@gmail.com">Email Matthew</a><a class="text-link" href="https://www.linkedin.com/in/matthew-chung-292a0446/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">GitHub portfolio <span aria-hidden="true">↗</span></a></nav>
+    <strong>Matthew Chung</strong>
+    <nav aria-label="Contact and portfolio"><a class="link" href="mailto:matthewvchung@gmail.com">Email Matthew</a><a class="link" href="https://www.linkedin.com/in/matthew-chung-292a0446/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="link" href="https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio" target="_blank" rel="noopener noreferrer">GitHub portfolio</a></nav>
   </div></footer>
 </body>
 </html>

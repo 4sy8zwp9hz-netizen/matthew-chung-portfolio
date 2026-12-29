@@ -2,7 +2,7 @@
 
 **[Visit the website](https://4sy8zwp9hz-netizen.github.io/matthew-chung-portfolio/)**
 
-A one-page introduction to quality engineering, manufacturing investigations, and two flagship software platforms. GitHub case studies and interactive public demos are linked throughout the page.
+A one-page introduction to quality engineering, manufacturing investigations, and two flagship software platforms. Visitors can compare two wafer scans, switch between control and specification limits, and check a chip against a pick list. These browser-only examples use invented data and native radio controls. The linked resistance and burn-in reports use anonymized observations; the grating case study describes how an investigation became an engineering tool.
 
 - [Full engineering portfolio](https://github.com/4sy8zwp9hz-netizen/manufacturing-software-portfolio)
 - [Manufacturing Yield Platform](https://github.com/4sy8zwp9hz-netizen/manufacturing-analytics-platform)

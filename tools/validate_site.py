@@ -65,8 +65,8 @@ class SiteChecks(unittest.TestCase):
     def test_external_destinations_are_public_and_expected(self):
         allowed = {
             "github.com", "4sy8zwp9hz-netizen.github.io", "www.linkedin.com",
-            "engineering-workspace-demo.holykungfu.chatgpt.site",
-            "small-group-demo.orange-rat-4119.chatgpt.site",
+            "engineering-workspace-demo.matthewvchung.chatgpt.site",
+            "small-group-demo.matthewvchung.chatgpt.site",
         }
         for tag, attrs in self.elements:
             if tag != "a":
@@ -135,6 +135,28 @@ class SiteChecks(unittest.TestCase):
                              ("platform-title", "Manufacturing Application Platform")):
             words = self.page.headings.get(anchor, [])
             self.assertEqual(" ".join(" ".join(words).split()), name)
+
+    def test_fictional_workflows_and_controls(self):
+        groups = {}
+        ids = {attrs.get("id") for _, attrs in self.elements}
+        for tag, attrs in self.elements:
+            if tag != "input":
+                continue
+            self.assertEqual(attrs["type"], "radio")
+            groups.setdefault(attrs["name"], []).append(attrs)
+        self.assertEqual(set(groups), {"tool", "region", "limits", "chip"})
+        for name, choices in groups.items():
+            self.assertEqual(sum("checked" in a for a in choices), 1, name)
+            self.assertEqual(len(choices), 3 if name == "tool" else 2, name)
+        for choice in groups["tool"]:
+            self.assertIn(choice["aria-controls"], ids)
+        self.assertEqual(HTML.count(">Fictional data<"), 3)
+
+    def test_public_engineering_demos(self):
+        links = {a["href"] for tag, a in self.elements if tag == "a"}
+        for route in ("stats", "maps", "process"):
+            self.assertIn(f"https://engineering-workspace-demo.matthewvchung.chatgpt.site/#{route}", links)
+        self.assertTrue(any(url.endswith("/case-studies/GRATING_PROCESS_ANALYTICS.md") for url in links))
 
     def test_scope_and_measurement_labels(self):
         for phrase in (
