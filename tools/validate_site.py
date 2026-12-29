@@ -189,7 +189,12 @@ class SiteChecks(unittest.TestCase):
         self.assertEqual(section_links("process", "lean"), ["lab/#grating"])
         self.assertEqual(section_links("lean", "flagships"), ["lab/#requests"])
         opening = HTML.split('id="investigations"', 1)[0]
-        for metric in ("600M+", "6,136", "≈250", "App opens &amp; reloads", "In one month"):
+        self.assertIn("I built and operate a shared manufacturing software platform", opening)
+        for metric in (
+            "900M+", "Stored test measurements for yield analysis", "Dec 29, 2026",
+            "6,136", "App opens &amp; reloads across the platform",
+            "≈250", "Cleanroom requests tracked in one queue", "In one month",
+        ):
             self.assertIn(metric, opening)
         header = opening.split("</header>", 1)[0]
         for anchor in ("investigations", "process", "lean", "flagships", "demos"):
@@ -219,7 +224,8 @@ class SiteChecks(unittest.TestCase):
 
     def test_scope_and_measurement_labels(self):
         for phrase in (
-            "November 4, 2026", "stored test-parameter values", "of inspection history",
+            "900M+</strong> stored test measurements", "active and retained historical records",
+            "December 29, 2026", "November 4, 2026", "of inspection history",
             "app opens &amp; reloads", "Sept 11–Nov 6, 2026", "manual failover",
             "anonymized observed data", "Independent fictional-data demo",
             "Separate browser-only demo", "No live group data",
