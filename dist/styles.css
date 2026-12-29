@@ -176,6 +176,9 @@ th { font-size: .93rem; background: #e2edef; }
 .studies, .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(30px, 4vw, 58px); }
 .studies article { border-top: 1px solid #527290; display: flex; flex-direction: column; align-items: start; padding-top: 23px; }
 .studies p { color: #e2ecf7; margin-top: 12px; }
+.studies .supplier-quality { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; }
+.supplier-quality p { margin-top: 0; }
+.supplier-quality .kicker { margin-bottom: 6px; }
 .studies .link { margin-top: auto; padding-top: 14px; }
 .studies .link:hover { color: white; }
 .investigations .note { margin-top: 32px; color: #b5cce3; font-size: .88rem; }
@@ -228,6 +231,7 @@ footer { background: var(--ink); color: white; }
   .nav { flex-wrap: wrap; padding-block: 10px; gap: 10px; }
   .nav-links { flex-basis: 100%; order: 3; justify-content: space-between; }
   .hero, .gallery, .studies, .project-grid, .decision, .feature { grid-template-columns: minmax(0,1fr); }
+  .studies .supplier-quality { grid-template-columns: 1fr; gap: 12px; }
   .wrap:not(.nav) { max-width: 666px; }
   .hero { gap: 26px; }
   h1 { font-size: clamp(2.15rem, 7.7vw, 3.6rem); }

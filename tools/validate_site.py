@@ -132,6 +132,8 @@ class SiteChecks(unittest.TestCase):
         self.assertIn("quality engineering", intro)
         self.assertRegex(intro, r"qualif\w* suppliers?|supplier qualif\w*")
         self.assertRegex(intro, r"\baudit\w*")
+        self.assertIn("two chemical manufacturing plants", intro)
+        self.assertIn("technical audits, designed experiments and production trials", intro)
 
     def test_two_named_flagship_headings(self):
         for anchor, name in (("yield-title", "Manufacturing Yield Platform"),
@@ -193,9 +195,12 @@ class SiteChecks(unittest.TestCase):
         for metric in (
             "900M+", "Stored test measurements for yield analysis", "Dec 29, 2026",
             "3,462", "App opens &amp; reloads across the platform", "November 2026",
-            "≈250", "Cleanroom requests tracked in one queue", "In one month",
+            "seven years in supplier quality",
         ):
             self.assertIn(metric, opening)
+        self.assertRegex(opening, r"<dt>Chemical plants qualified</dt>\s*<dd>2</dd>")
+        lean = HTML.split('id="lean"', 1)[1].split('id="flagships"', 1)[0]
+        self.assertIn("about 250 requests in one month", lean)
         header = opening.split("</header>", 1)[0]
         for anchor in ("investigations", "process", "lean", "flagships", "demos"):
             self.assertIn(f'href="#{anchor}"', header)
